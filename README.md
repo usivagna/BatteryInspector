@@ -8,9 +8,9 @@ Free, for Windows 10 and 11. Works with every kind of charger: USB-C, a round pl
 
 **See how it works in two minutes**, with sound and captions:
 
-https://github.com/user-attachments/assets/f77b5c42-5edd-4816-a00e-40b2cd3058f0
+https://github.com/user-attachments/assets/7479b3b5-b3f9-4ebc-b54a-d3ab3a35ee94
 
-![The app says "Charging normally" with a green check mark. The laptop charges at 36 W, and 25 to 46 W is normal for it.](docs/now.png)
+![The app says "Charging normally" with a green check mark. The laptop charges at 36 W, and 19 to 46 W is normal for it.](docs/now.png)
 
 ## What it can tell you
 
