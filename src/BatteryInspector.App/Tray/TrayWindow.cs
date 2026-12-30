@@ -39,6 +39,7 @@ internal sealed unsafe class TrayWindow : IDisposable
     private readonly HPOWERNOTIFY displayNotification;
     private readonly uint taskbarCreated;
     private HICON icon;
+    private HICON sign;
     private string shownIcon = "";
     private bool isShown;
     private Request? asked;
@@ -135,7 +136,7 @@ internal sealed unsafe class TrayWindow : IDisposable
             return;
         }
 
-        TrayArt art = TrayArt.For(monitor.Now, IconSize());
+        TrayArt art = TrayArt.For(monitor.Now, SizeOnTaskbar(SYSTEM_METRICS_INDEX.SM_CXSMICON));
         if (art.Name != shownIcon || !isShown)
         {
             HICON old = icon;
@@ -162,20 +163,41 @@ internal sealed unsafe class TrayWindow : IDisposable
     }
 
     /// <summary>
-    /// Shows a notification. Windows adds the sign that belongs to the level, and the title says it in words, because the
-    /// sign is easy to miss once several notifications are in a list.
+    /// Shows a notification with the sign that belongs to the level, the same as in the window. Windows' own signs for
+    /// information and errors are both circles. The title says it in words too, because a sign is easy to miss once
+    /// several notifications are in a list.
     /// </summary>
     public void Tell(Severity severity, string title, string text)
     {
-        if (isShown)
+        if (!isShown)
         {
-            string level = severity switch { Severity.Warning => "Warning: ", Severity.Problem => "Problem: ", _ => "" };
-            Notify(NOTIFY_ICON_DATA_FLAGS.NIF_INFO, level.Length > 0 ? level + char.ToLowerInvariant(title[0]) + title[1..] : title, text, severity switch
-            {
-                Severity.Warning => NOTIFY_ICON_INFOTIP_FLAGS.NIIF_WARNING,
-                Severity.Problem => NOTIFY_ICON_INFOTIP_FLAGS.NIIF_ERROR,
-                _ => NOTIFY_ICON_INFOTIP_FLAGS.NIIF_INFO,
-            });
+            return;
+        }
+        string level = severity switch { Severity.Warning => "Warning: ", Severity.Problem => "Problem: ", _ => "" };
+        if (level.Length > 0)
+        {
+            title = level + char.ToLowerInvariant(title[0]) + title[1..];
+        }
+
+        HICON before = sign;
+        sign = LoadSign(severity);
+        Notify(NOTIFY_ICON_DATA_FLAGS.NIF_INFO, title, text, !sign.IsNull ? NOTIFY_ICON_INFOTIP_FLAGS.NIIF_USER | NOTIFY_ICON_INFOTIP_FLAGS.NIIF_LARGE_ICON : severity switch
+        {
+            Severity.Warning => NOTIFY_ICON_INFOTIP_FLAGS.NIIF_WARNING,
+            Severity.Problem => NOTIFY_ICON_INFOTIP_FLAGS.NIIF_ERROR,
+            _ => NOTIFY_ICON_INFOTIP_FLAGS.NIIF_INFO,
+        }, sign);
+
+        // Windows uses the sign after this returns, and drops the notification if it is gone by then.
+        PInvoke.DestroyIcon(before);
+    }
+
+    private static HICON LoadSign(Severity severity)
+    {
+        int size = SizeOnTaskbar(SYSTEM_METRICS_INDEX.SM_CXICON);
+        fixed (char* file = Path.Combine(AppContext.BaseDirectory, "Assets", $"{severity}.ico"))
+        {
+            return (HICON)PInvoke.LoadImage(default(HINSTANCE), file, GDI_IMAGE_TYPE.IMAGE_ICON, size, size, IMAGE_FLAGS.LR_LOADFROMFILE).Value;
         }
     }
 
@@ -193,10 +215,11 @@ internal sealed unsafe class TrayWindow : IDisposable
         PInvoke.UnregisterPowerSettingNotification(displayNotification);
         PInvoke.DestroyWindow(window);
         PInvoke.DestroyIcon(icon);
+        PInvoke.DestroyIcon(sign);
         current = null;
     }
 
-    private void Notify(NOTIFY_ICON_DATA_FLAGS what, string title = "", string text = "", NOTIFY_ICON_INFOTIP_FLAGS sign = 0)
+    private void Notify(NOTIFY_ICON_DATA_FLAGS what, string title = "", string text = "", NOTIFY_ICON_INFOTIP_FLAGS signKind = 0, HICON ownSign = default)
     {
         var data = new NOTIFYICONDATAW
         {
@@ -208,7 +231,8 @@ internal sealed unsafe class TrayWindow : IDisposable
             szTip = monitor.Now.Summary,
             szInfoTitle = title,
             szInfo = text,
-            dwInfoFlags = sign | NOTIFY_ICON_INFOTIP_FLAGS.NIIF_RESPECT_QUIET_TIME,
+            dwInfoFlags = signKind | NOTIFY_ICON_INFOTIP_FLAGS.NIIF_RESPECT_QUIET_TIME,
+            hBalloonIcon = ownSign,
         };
         if (!isShown)
         {
@@ -295,13 +319,13 @@ internal sealed unsafe class TrayWindow : IDisposable
         }
     }
 
-    /// <summary>The size that fits the screen the taskbar is on.</summary>
-    private static int IconSize()
+    /// <summary>A size of Windows' own, on the screen that the taskbar is on.</summary>
+    private static int SizeOnTaskbar(SYSTEM_METRICS_INDEX which)
     {
         fixed (char* name = "Shell_TrayWnd")
         {
             HWND taskbar = PInvoke.FindWindow(name, null);
-            return PInvoke.GetSystemMetricsForDpi(SYSTEM_METRICS_INDEX.SM_CXSMICON, taskbar.IsNull ? 96 : PInvoke.GetDpiForWindow(taskbar));
+            return PInvoke.GetSystemMetricsForDpi(which, taskbar.IsNull ? 96 : PInvoke.GetDpiForWindow(taskbar));
         }
     }
 
