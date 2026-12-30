@@ -49,8 +49,9 @@ internal static unsafe class UsbConnectorApi
                 {
                     continue;
                 }
+                // No PC has this many. A bigger number means that a newer Windows puts something else here.
                 uint connectors = At<uint>(buffer, 4);
-                for (uint i = 0; i < connectors; i++)
+                for (uint i = 0; i < connectors && connectors <= 32; i++)
                 {
                     Clear(buffer, PropertiesSize);
                     if (api.GetProperties(providers[p], i, buffer) < 0)
