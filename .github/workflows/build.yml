@@ -1,0 +1,37 @@
+# Builds the app and runs its tests for every change. release.yml makes the setup program.
+
+name: Build
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+
+  build:
+
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Install .NET
+      uses: actions/setup-dotnet@v6
+      with:
+        global-json-file: global.json
+
+    - name: Run the tests
+      run: dotnet test --project tests\BatteryInspector.Core.Tests -p:Platform=x64
+
+    - name: Build the app for x64 and Arm64
+      run: |
+        foreach ($platform in 'x64', 'ARM64') {
+          dotnet build src\BatteryInspector.App -p:Platform=$platform
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+        }

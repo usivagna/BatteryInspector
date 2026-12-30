@@ -33,6 +33,7 @@
             <SolidColorBrush x:Key="ProblemSolidBrush" Color="#D13438" />
             <SolidColorBrush x:Key="MarkBrush" Color="#FFFFFF" />
             <SolidColorBrush x:Key="WarningMarkBrush" Color="#1A1A1A" />
+            <SolidColorBrush x:Key="PluggedInSoftBrush" Color="#260F7B0F" />
             <SolidColorBrush x:Key="AsleepBrush" Color="#5650C2" />
             <SolidColorBrush x:Key="AsleepSoftBrush" Color="#1F5650C2" />
             <SolidColorBrush x:Key="RailBrush" Color="#858585" />
@@ -62,6 +63,7 @@
             <SolidColorBrush x:Key="ProblemSolidBrush" Color="#E0393E" />
             <SolidColorBrush x:Key="MarkBrush" Color="#FFFFFF" />
             <SolidColorBrush x:Key="WarningMarkBrush" Color="#1A1A1A" />
+            <SolidColorBrush x:Key="PluggedInSoftBrush" Color="#386CCB5F" />
             <SolidColorBrush x:Key="AsleepBrush" Color="#B0ABFA" />
             <SolidColorBrush x:Key="AsleepSoftBrush" Color="#33B0ABFA" />
             <SolidColorBrush x:Key="RailBrush" Color="#8C8C8C" />
@@ -91,8 +93,10 @@
             <SolidColorBrush x:Key="ProblemSolidBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
             <SolidColorBrush x:Key="MarkBrush" Color="{ThemeResource SystemColorWindowColor}" />
             <SolidColorBrush x:Key="WarningMarkBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <!-- Behind a line in the colour of text, so these two only have to look different from each other. -->
+            <SolidColorBrush x:Key="PluggedInSoftBrush" Color="{ThemeResource SystemColorHighlightColor}" Opacity="0.45" />
             <SolidColorBrush x:Key="AsleepBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
-            <SolidColorBrush x:Key="AsleepSoftBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="AsleepSoftBrush" Color="{ThemeResource SystemColorGrayTextColor}" Opacity="0.35" />
             <SolidColorBrush x:Key="RailBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
             <SolidColorBrush x:Key="TrackBrush" Color="{ThemeResource SystemColorWindowColor}" />
             <SolidColorBrush x:Key="PanelBrush" Color="{ThemeResource SystemColorWindowColor}" />

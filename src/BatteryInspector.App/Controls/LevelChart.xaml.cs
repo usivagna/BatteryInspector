@@ -70,13 +70,25 @@ public sealed partial class LevelChart : UserControl
             reached = entry.End;
         }
 
+        // A time goes under its line, and a day in the middle between two lines.
         TimeLabels.Children.Clear();
-        bool isOneDay = to - from < TimeSpan.FromHours(30);
-        for (DateTimeOffset tick = FirstTick(isOneDay); tick < to; tick = isOneDay ? tick.AddHours(4) : new(tick.LocalDateTime.Date.AddDays(1)))
+        DateTime start = from.LocalDateTime;
+        if (to - from < TimeSpan.FromHours(30))
         {
-            double x = X(tick);
-            days.Figures.Add(new() { StartPoint = new(x, 0), IsFilled = false, Segments = { new LineSegment { Point = new(x, Plot.ActualHeight) } } });
-            AddLabel(isOneDay ? tick.LocalDateTime.ToString("t", CultureInfo.CurrentCulture) : tick.LocalDateTime.ToString("ddd", CultureInfo.CurrentCulture), x, isOneDay ? 0 : Plot.ActualWidth / (to - from).TotalDays);
+            for (DateTimeOffset time = new(start.Date.AddHours(start.Hour / 4 * 4 + 4)); time < to; time = time.AddHours(4))
+            {
+                days.Figures.Add(Line(X(time)));
+                AddLabel(time.LocalDateTime.ToString("t", CultureInfo.CurrentCulture), X(time), room: null);
+            }
+        }
+        else
+        {
+            for (DateTimeOffset day = from, next; day < to; day = next)
+            {
+                next = new(day.LocalDateTime.Date.AddDays(1));
+                days.Figures.Add(Line(X(day)));
+                AddLabel(next >= to ? "Today" : day.LocalDateTime.ToString("ddd", CultureInfo.CurrentCulture), (X(day) + X(next)) / 2, X(next) - X(day));
+            }
         }
 
         PluggedInBands.Data = pluggedIn;
@@ -86,24 +98,25 @@ public sealed partial class LevelChart : UserControl
         Cursor.Height = Plot.ActualHeight;
     }
 
-    private DateTimeOffset FirstTick(bool isOneDay)
-    {
-        DateTime start = from.LocalDateTime;
-        return new(isOneDay ? start.Date.AddHours(start.Hour / 4 * 4 + 4) : start.Date.AddDays(1));
-    }
-
-    /// <summary>A time goes under its line, and a day in the middle between two lines.</summary>
-    private void AddLabel(string text, double x, double width)
+    /// <summary>Leaves out what doesn't fit.</summary>
+    private void AddLabel(string text, double middle, double? room)
     {
         var label = new TextBlock { Text = text, Style = (Style)Resources["LabelStyle"] };
         label.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        double left = x + (width - label.DesiredSize.Width) / 2;
-        if (left >= 0 && left + label.DesiredSize.Width <= Plot.ActualWidth && (width == 0 || label.DesiredSize.Width <= width))
+        double width = label.DesiredSize.Width, left = middle - width / 2;
+        if (left >= 0 && left + width <= Plot.ActualWidth && !(width > room))
         {
             Canvas.SetLeft(label, left);
             TimeLabels.Children.Add(label);
         }
     }
+
+    private PathFigure Line(double x) => new()
+    {
+        StartPoint = new(x, 0),
+        IsFilled = false,
+        Segments = { new LineSegment { Point = new(x, Plot.ActualHeight) } },
+    };
 
     private PathFigure Box(double left, double right) => new()
     {

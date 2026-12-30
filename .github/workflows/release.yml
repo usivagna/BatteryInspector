@@ -1,0 +1,147 @@
+# Builds the setup program and publishes it as a GitHub release.
+#
+# To make a release, run this workflow from the Actions tab and type a version number such as 1.2.0, or push a tag
+# such as v1.2.0. A version such as 1.2.0-beta.1 becomes a pre-release.
+#
+# One setup program covers x64 and Arm64 PCs. It has to install, start, update and uninstall on both before anything is
+# published. Pull requests that change how it is made go through the same steps, but publish nothing.
+
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version number, such as 1.2.0
+        required: true
+  push:
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ "main" ]
+    paths: [ ".github/workflows/release.yml", "installer/**", "src/**/*.csproj", "Directory.Build.props" ]
+
+permissions:
+  contents: read
+
+jobs:
+
+  build:
+
+    name: Build the setup program
+
+    runs-on: windows-latest
+
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    # Later steps use this number in commands, so nothing but digits, letters, dots and dashes gets past here.
+    - name: Check the version number
+      id: version
+      run: |
+        $version = if ($env:GITHUB_EVENT_NAME -eq 'pull_request') { '0.0.0' } else { $env:Requested -replace '^v' }
+        if ($version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') {
+          throw "'$version' isn't a version number like 1.2.0."
+        }
+        if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch' -and (git ls-remote origin "refs/tags/v$version")) {
+          throw "There is already a version $version. Choose a higher number."
+        }
+        "version=$version" >> $env:GITHUB_OUTPUT
+      env:
+        Requested: ${{ inputs.version || github.ref_name }}
+
+    - name: Install .NET
+      uses: actions/setup-dotnet@v6
+      with:
+        global-json-file: global.json
+
+    - name: Run the tests
+      run: dotnet test --project tests\BatteryInspector.Core.Tests -c Release -p:Platform=x64
+
+    # Everything the app needs comes along, so that people don't have to install .NET or the Windows App Runtime first.
+    - name: Publish the app for x64 and Arm64
+      run: |
+        foreach ($platform in 'x64', 'ARM64') {
+          $arch = $platform.ToLower()
+          dotnet publish src\BatteryInspector.App -c Release -r win-$arch -p:Platform=$platform -o publish\$arch `
+            -p:Version=${{ steps.version.outputs.version }}
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+        }
+
+    - name: Build the setup program
+      run: iscc /Qp "/DVersion=${{ steps.version.outputs.version }}" installer\BatteryInspector.iss
+
+    - name: Keep the setup program
+      uses: actions/upload-artifact@v7
+      with:
+        name: setup
+        path: publish\*-setup.exe
+        if-no-files-found: error
+        compression-level: 0
+
+  try:
+
+    name: Try it on ${{ matrix.pc }}
+
+    needs: build
+
+    strategy:
+      matrix:
+        include:
+        - { pc: x64, runner: windows-latest, machine: Amd64 }
+        - { pc: Arm64, runner: windows-11-arm, machine: Arm64 }
+
+    runs-on: ${{ matrix.runner }}
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Get the setup program
+      uses: actions/download-artifact@v8
+      with:
+        name: setup
+
+    - name: Install, start, update and uninstall
+      run: installer\check.ps1 (Get-Item *-setup.exe).FullName -Machine ${{ matrix.machine }}
+
+  release:
+
+    name: Publish the release
+
+    needs: [ build, try ]
+
+    if: github.event_name != 'pull_request'
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+    - name: Get the setup program
+      uses: actions/download-artifact@v8
+      with:
+        name: setup
+
+    # A pushed tag is used as it is. Naming its commit as well would fail if the workflows on main have changed since.
+    - name: Create the release
+      run: |
+        if [ "$GITHUB_EVENT_NAME" = push ]; then tag=--verify-tag; else tag="--target=$GITHUB_SHA"; fi
+        gh release create "v$VERSION" *-setup.exe "$tag" --title "Battery Inspector $VERSION" \
+          --prerelease=${{ contains(needs.build.outputs.version, '-') }} --notes "$NOTES" --generate-notes
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        VERSION: ${{ needs.build.outputs.version }}
+        NOTES: |
+          ## Install it
+
+          1. Download **[BatteryInspector-${{ needs.build.outputs.version }}-setup.exe](https://github.com/${{ github.repository }}/releases/download/v${{ needs.build.outputs.version }}/BatteryInspector-${{ needs.build.outputs.version }}-setup.exe)** and open it.
+          2. Windows may say that it protected your PC, because the app is new and isn't signed. Choose **More info**, then **Run anyway**.
+          3. Choose **Install**. It takes a few seconds, and it doesn't ask for an administrator.
+
+          It works on Windows 11 and on Windows 10 version 1809 or later, on x64 and Arm64 laptops. Nothing else needs installing first.

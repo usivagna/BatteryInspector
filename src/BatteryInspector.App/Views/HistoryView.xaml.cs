@@ -28,7 +28,6 @@ public sealed partial class HistoryView : UserControl
     /// <summary>Only what stands out gets a label, or none of them would.</summary>
     public static string NameOf(Severity severity) => severity is Severity.Warning or Severity.Problem ? SeverityIcon.WordFor(severity) : "";
 
-
     /// <summary>WinUI can't show the lists that a collection expression makes.</summary>
     public static object ToList(IReadOnlyList<HistoryRow> rows) => rows.ToList();
 

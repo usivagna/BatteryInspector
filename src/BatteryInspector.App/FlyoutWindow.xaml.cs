@@ -108,9 +108,13 @@ public sealed partial class FlyoutWindow : Window
 
         double scale = PInvoke.GetDpiForWindow((HWND)WinRT.Interop.WindowNative.GetWindowHandle(this)) / 96.0;
         Panel.Measure(new Size(Panel.Width, double.PositiveInfinity));
-        int width = (int)Math.Ceiling(Panel.Width * scale), height = Math.Min((int)Math.Ceiling(Panel.DesiredSize.Height * scale), screen.Height), gap = (int)(Gap * scale);
-        int left = Math.Clamp(near.X - width / 2, screen.X + gap, Math.Max(screen.X + gap, screen.X + screen.Width - width - gap));
-        int top = near.Y > screen.Y + screen.Height / 2 ? screen.Y + screen.Height - height - gap : screen.Y + gap;
+
+        // Windows counts an edge that nobody sees as part of the window, on both sides and below.
+        int sides = AppWindow.Size.Width - AppWindow.ClientSize.Width, below = AppWindow.Size.Height - AppWindow.ClientSize.Height;
+        int width = (int)Math.Ceiling(Panel.Width * scale) + sides, height = Math.Min((int)Math.Ceiling(Panel.DesiredSize.Height * scale) + below, screen.Height);
+        int gap = (int)(Gap * scale), nearest = screen.X + gap - sides / 2;
+        int left = Math.Clamp(near.X - width / 2, nearest, Math.Max(nearest, screen.X + screen.Width - width - gap + sides / 2));
+        int top = near.Y > screen.Y + screen.Height / 2 ? screen.Y + screen.Height - height - gap + below : screen.Y + gap;
         AppWindow.MoveAndResize(new(left, top, width, height));
     }
 

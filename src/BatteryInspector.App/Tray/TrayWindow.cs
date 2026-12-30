@@ -247,6 +247,18 @@ internal sealed unsafe class TrayWindow : IDisposable
         }
     }
 
+    private void Quit()
+    {
+        if (ExitRequested is { } listener)
+        {
+            listener();
+        }
+        else
+        {
+            PInvoke.PostQuitMessage(0);
+        }
+    }
+
     private void ShowMenu(int x, int y)
     {
         HMENU menu = PInvoke.CreatePopupMenu();
@@ -269,11 +281,8 @@ internal sealed unsafe class TrayWindow : IDisposable
             case StartupCommand:
                 settings.StartsWithWindows = !settings.StartsWithWindows;
                 break;
-            case ExitCommand when ExitRequested is { } listener:
-                listener();
-                break;
             case ExitCommand:
-                PInvoke.PostQuitMessage(0);
+                Quit();
                 break;
         }
 
@@ -353,8 +362,17 @@ internal sealed unsafe class TrayWindow : IDisposable
                 Update();
                 return false;
 
-            case PInvoke.WM_ENDSESSION:
+            // Setup asks this way before it replaces or removes the app.
+            case PInvoke.WM_CLOSE:
+                Quit();
+                return true;
+
+            case PInvoke.WM_ENDSESSION when wParam.Value != 0:
                 monitor.Save();
+                if (((nuint)lParam.Value & PInvoke.ENDSESSION_CLOSEAPP) != 0)
+                {
+                    Quit();
+                }
                 return false;
 
             default:

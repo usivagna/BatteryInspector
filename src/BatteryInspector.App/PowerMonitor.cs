@@ -29,6 +29,7 @@ internal sealed class PowerMonitor(IPowerSource source, Settings settings)
     private bool isReading;
     private bool isReadingHistory;
     private bool isWatched;
+    private bool isScreenOff;
     private long historyRead;
     private long hurryUntil;
 
@@ -83,14 +84,12 @@ internal sealed class PowerMonitor(IPowerSource source, Settings settings)
     /// <summary>Nobody can see the icon while the screen is off, so let the laptop rest.</summary>
     public void ScreenChanged(bool isOn)
     {
+        isScreenOff = !isOn;
         if (isOn)
         {
             Hurry();
         }
-        else
-        {
-            tray.SetTimer(0);
-        }
+        SetPace();
     }
 
     public async void Read()
@@ -130,6 +129,12 @@ internal sealed class PowerMonitor(IPowerSource source, Settings settings)
             History = HistoryInsight.From(history, usual, Reading.Time);
             Explain();
             HistoryChanged?.Invoke();
+
+            // Reading thousands of records took memory that the icon alone has no use for.
+            if (!isWatched)
+            {
+                GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
+            }
         });
     }
 
@@ -168,5 +173,5 @@ internal sealed class PowerMonitor(IPowerSource source, Settings settings)
         Changed?.Invoke();
     }
 
-    private void SetPace() => tray.SetTimer(isWatched || hurryUntil != 0 ? Often : Seldom);
+    private void SetPace() => tray.SetTimer(isScreenOff ? 0 : isWatched || hurryUntil != 0 ? Often : Seldom);
 }

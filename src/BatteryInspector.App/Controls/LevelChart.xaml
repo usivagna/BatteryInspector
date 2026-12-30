@@ -27,7 +27,7 @@
             <TextBlock Text="0%" Style="{StaticResource CaptionSecondaryStyle}" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
         </Grid>
         <Grid x:Name="Plot" Grid.Row="1" Grid.Column="1" Background="Transparent" PointerMoved="Plot_PointerMoved" PointerExited="Plot_PointerExited">
-            <Path x:Name="PluggedInBands" Fill="{ThemeResource GoodSoftBrush}" />
+            <Path x:Name="PluggedInBands" Fill="{ThemeResource PluggedInSoftBrush}" />
             <Path x:Name="AsleepBands" Fill="{ThemeResource AsleepSoftBrush}" />
             <Path x:Name="DayLines" Stroke="{ThemeResource DividerStrokeColorDefaultBrush}" StrokeThickness="1" />
             <Rectangle Height="1" VerticalAlignment="Top" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />

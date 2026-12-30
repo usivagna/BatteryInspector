@@ -3,6 +3,7 @@ using Microsoft.Win32;
 using Windows.Win32;
 using Windows.Win32.Foundation;
 using Windows.Win32.Graphics.Gdi;
+using Windows.Win32.UI.Accessibility;
 using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace BatteryInspector.Tray;
@@ -44,11 +45,27 @@ internal sealed unsafe class TrayArt
         {
             Severity.Problem => (0xFFFFFFu, 0xD13438u),
             Severity.Warning => (0x1A1A1Au, 0xFFC83Du),
-            Severity.Good => (isLight ? 0x0F7B0Fu : 0x6CCB5Fu, (uint?)null),
+            _ when ContrastColour() is { } contrast => (contrast, (uint?)null),
+            Severity.Good => (isLight ? 0x0F7B0Fu : 0x6CCB5Fu, null),
             _ => (isLight ? 0x1B1B1Bu : 0xFFFFFFu, null),
         };
         return new(size, number, now.Map?.ChargerFeedsLaptop == true, now.Map?.Level ?? 0, colour, tile);
     }
+
+    /// <summary>The colour of text in the contrast theme that someone chose, or null when there is none.</summary>
+    private static uint? ContrastColour()
+    {
+        var contrast = new HIGHCONTRASTW { cbSize = (uint)sizeof(HIGHCONTRASTW) };
+        if (!PInvoke.SystemParametersInfo(SYSTEM_PARAMETERS_INFO_ACTION.SPI_GETHIGHCONTRAST, contrast.cbSize, &contrast, 0) || (contrast.dwFlags & HIGHCONTRASTW_FLAGS.HCF_HIGHCONTRASTON) == 0)
+        {
+            return null;
+        }
+
+        // Windows puts red last and blue first.
+        uint text = PInvoke.GetSysColor(SYS_COLOR_INDEX.COLOR_WINDOWTEXT);
+        return ((text & 0xFF) << 16) | (text & 0xFF00) | ((text >> 16) & 0xFF);
+    }
+
     public HICON Draw()
     {
         var info = new BITMAPINFO
@@ -136,6 +153,7 @@ internal sealed unsafe class TrayArt
         PInvoke.DeleteObject((HGDIOBJ)font);
         Fill(pixels, size / 8, size - line, size - 2 * (size / 8), line);
     }
+
     private bool IsCorner(int x, int y)
     {
         int fromSide = Math.Min(x, size - 1 - x), fromEnd = Math.Min(y, size - 1 - y);

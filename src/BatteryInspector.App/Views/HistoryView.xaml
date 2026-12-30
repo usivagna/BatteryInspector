@@ -56,7 +56,7 @@
                 <c:LevelChart x:Name="Chart" Height="210" />
                 <StackPanel Orientation="Horizontal" Spacing="20" Margin="0,6,0,0" AutomationProperties.AccessibilityView="Raw">
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Border Width="14" Height="14" CornerRadius="3" Background="{ThemeResource GoodSoftBrush}" BorderBrush="{ThemeResource GoodBrush}" BorderThickness="1" />
+                        <Border Width="14" Height="14" CornerRadius="3" Background="{ThemeResource PluggedInSoftBrush}" BorderBrush="{ThemeResource GoodBrush}" BorderThickness="1" />
                         <TextBlock Text="Plugged in" Style="{StaticResource CaptionTextBlockStyle}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="8">

@@ -6,7 +6,8 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
     <Product>Battery Inspector</Product>
-    <Description>Battery Inspector</Description>
+    <!-- Windows shows this name in notifications, Task Manager and its list of startup apps. -->
+    <AssemblyTitle>Battery Inspector</AssemblyTitle>
     <Company>usivagna</Company>
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and '$(Platform)' == 'ARM64'">win-arm64</RuntimeIdentifier>
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
@@ -23,6 +24,7 @@
 
     <!-- Compiles to machine code, so that the icon next to the clock takes about 4 MB instead of 40. -->
     <PublishAot>true</PublishAot>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
     <!-- Program.cs decides when to start WinUI. -->
     <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
   </PropertyGroup>
