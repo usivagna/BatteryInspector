@@ -268,10 +268,13 @@ public sealed record NowInsight
 
             WattRange? normal = usual.ChargingAt(reading.Level);
             string whose = usual.IsLearned ? "this laptop" : "a battery of this size";
+
+            // A resting battery drifts by a fraction of a watt, which would only make people wonder.
+            bool rests = situation is Situation.Full or Situation.Holding && now is > -1 and < 1;
             var scale = new SpeedScale
             {
                 Title = "Charging speed",
-                Value = now is null ? "Unknown" : Words.Watts(now.Value),
+                Value = now is null ? "Unknown" : Words.Watts(rests ? 0 : now.Value),
                 Verdict = "",
                 Watts = now is null ? null : Math.Max(0, now.Value),
                 Normal = normal,

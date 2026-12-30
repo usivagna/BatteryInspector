@@ -118,6 +118,10 @@ public static class Report
         Line();
         Line(now.Title);
         Line(now.Detail);
+        if (!reading.HasBattery)
+        {
+            return text.ToString();
+        }
         if (now.Speed is { } speed)
         {
             Line($"{speed.Title}: {speed.Value}{(speed.Verdict.Length > 0 ? $" ({speed.Verdict.ToLowerInvariant()})" : "")}. {speed.Explanation}");

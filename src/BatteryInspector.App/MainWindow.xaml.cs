@@ -41,7 +41,7 @@ public sealed partial class MainWindow : Window
             SampleMoments.ItemsSource = sample.Moments.Select(m => m.Name).ToList();
             SampleMoments.SelectedIndex = sample.Moment;
         }
-        else if (settings.ShowIcon && !settings.KnowsWhereTheIconIs)
+        else if (settings.ShowIcon && !settings.KnowsWhereTheIconIs && monitor.Reading.HasBattery)
         {
             NowPage.ShowIconTip();
         }

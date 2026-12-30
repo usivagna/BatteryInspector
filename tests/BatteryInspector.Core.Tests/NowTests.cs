@@ -99,6 +99,7 @@ public class NowTests
     public void Full_battery_may_drift_without_a_warning()
     {
         Assert.Equal(Situation.Full, Make.Now(Make.Reading(99, -1.5, true)).Situation);
+        Assert.Equal("0 W", Make.Now(Make.Reading(100, -0.3, true)).Speed!.Value);
         Assert.Equal(Situation.LosingCharge, Make.Now(Make.Reading(99, -8, true)).Situation);
         Assert.Equal(Situation.LosingCharge, Make.Now(Make.Reading(60, -1.5, true)).Situation);
     }
@@ -187,6 +188,16 @@ public class NowTests
     [Fact]
     public void Pc_without_a_battery_says_so() =>
         Assert.Equal((Situation.NoBattery, null), (Make.Now(new PowerReading()) is var now ? now.Situation : default, Make.Now(new PowerReading()).Map));
+
+    [Fact]
+    public void Summary_of_a_pc_without_a_battery_says_it_once()
+    {
+        PowerReading none = new() { Time = Make.Noon };
+        string text = Report.Write("Test desktop", none, Make.Now(none), HealthInsight.From(none, new()), new() { Title = "", Detail = "" });
+
+        Assert.Equal(1, text.Split("have a battery").Length - 1);
+        Assert.DoesNotContain("Exact numbers", text);
+    }
 
     [Fact]
     public void Normal_speed_is_learned_from_earlier_charging()
