@@ -6,7 +6,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:c="using:BatteryInspector.Controls"
     HorizontalContentAlignment="Stretch"
-    IsTabStop="False">
+    IsTabStop="False"
+    SizeChanged="OnSizeChanged">
     <Border x:Name="Shape" Padding="20,16" CornerRadius="8" BorderThickness="1" Background="{ThemeResource InfoBannerBrush}" BorderBrush="{ThemeResource InfoBannerStrokeBrush}">
         <VisualStateManager.VisualStateGroups>
             <VisualStateGroup x:Name="Severities">
@@ -22,7 +23,7 @@
                         <Setter Target="Shape.Background" Value="{ThemeResource WarningBannerBrush}" />
                         <Setter Target="Shape.BorderBrush" Value="{ThemeResource WarningBannerStrokeBrush}" />
                         <Setter Target="LevelText.Foreground" Value="{ThemeResource WarningBrush}" />
-                        <Setter Target="LevelText.Visibility" Value="Visible" />
+                        <Setter Target="LevelAbove.Foreground" Value="{ThemeResource WarningBrush}" />
                     </VisualState.Setters>
                 </VisualState>
                 <VisualState x:Name="Problem">
@@ -31,7 +32,7 @@
                         <Setter Target="Shape.BorderBrush" Value="{ThemeResource ProblemBannerStrokeBrush}" />
                         <Setter Target="Shape.BorderThickness" Value="2" />
                         <Setter Target="LevelText.Foreground" Value="{ThemeResource ProblemBrush}" />
-                        <Setter Target="LevelText.Visibility" Value="Visible" />
+                        <Setter Target="LevelAbove.Foreground" Value="{ThemeResource ProblemBrush}" />
                     </VisualState.Setters>
                 </VisualState>
             </VisualStateGroup>
@@ -44,6 +45,7 @@
             </Grid.ColumnDefinitions>
             <c:SeverityIcon x:Name="Sign" Width="36" Height="36" VerticalAlignment="Top" />
             <StackPanel Grid.Column="1" Spacing="2">
+                <TextBlock x:Name="LevelAbove" Style="{StaticResource BodyStrongTextBlockStyle}" Visibility="Collapsed" AutomationProperties.AccessibilityView="Raw" />
                 <TextBlock x:Name="TitleText" Style="{StaticResource PageTitleStyle}" AutomationProperties.LiveSetting="Polite" />
                 <TextBlock x:Name="DetailText" Style="{StaticResource PageDetailStyle}" />
                 <TextBlock x:Name="TipText" Style="{StaticResource PageDetailStyle}" Foreground="{ThemeResource TextFillColorPrimaryBrush}" FontWeight="SemiBold" Margin="0,6,0,0" />

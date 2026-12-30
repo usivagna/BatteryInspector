@@ -40,8 +40,8 @@ public static partial class Words
             : $"about {Duration(TimeSpan.FromMinutes(Math.Round(time.TotalMinutes / step) * step))}";
     }
 
-    /// <summary>Keeps a number and its unit on the same line.</summary>
-    public static string KeepTogether(string text) => BeforeUnit().Replace(text, "\u00A0");
+    /// <summary>Keeps a number and its unit on the same line, and the two parts of "USB-C" too.</summary>
+    public static string KeepTogether(string text) => BeforeUnit().Replace(text, "\u00A0").Replace("USB-C", "USB\u2011C");
 
     [GeneratedRegex(@"(?<=\d) (?=(W|Wh|V|h|min|days?)\b)")]
     private static partial Regex BeforeUnit();

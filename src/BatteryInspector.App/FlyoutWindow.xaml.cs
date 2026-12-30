@@ -91,7 +91,7 @@ public sealed partial class FlyoutWindow : Window
         if (now is { Speed: { } speed, Charger: { } charger })
         {
             Speed.Show(speed);
-            ChargerText.Text = $"{charger.Title}. {charger.Detail}";
+            ChargerText.Text = Words.KeepTogether($"{charger.Title}. {charger.Detail}");
         }
     }
 

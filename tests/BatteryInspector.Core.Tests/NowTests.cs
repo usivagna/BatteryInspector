@@ -238,5 +238,5 @@ public class NowTests
 
     [Fact]
     public void Numbers_stay_on_the_same_line_as_their_unit() =>
-        Assert.Equal("About 1\u00A0h 40\u00A0min to 80%. This charger gives up to 27\u00A0W, or 2 hats.", Words.KeepTogether("About 1 h 40 min to 80%. This charger gives up to 27 W, or 2 hats."));
+        Assert.Equal("About 1\u00A0h 40\u00A0min to 80%. This USB\u2011C charger gives up to 27\u00A0W, or 2 hats.", Words.KeepTogether("About 1 h 40 min to 80%. This USB-C charger gives up to 27 W, or 2 hats."));
 }
