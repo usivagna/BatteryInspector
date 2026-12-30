@@ -47,8 +47,8 @@ public sealed partial class FactRow : UserControl
         Visibility = fact is null ? Visibility.Collapsed : Visibility.Visible;
         if (fact is not null)
         {
-            TitleText.Text = fact.Title;
-            DetailText.Text = fact.Detail;
+            TitleText.Text = Words.KeepTogether(fact.Title);
+            DetailText.Text = Words.KeepTogether(fact.Detail);
             bool stands = fact.Severity is Severity.Warning or Severity.Problem;
             Level.Show(stands ? SeverityIcon.WordFor(fact.Severity) : null, fact.Severity);
             AutomationProperties.SetName(Link, $"{(stands ? $"{SeverityIcon.WordFor(fact.Severity)}: " : "")}{fact.Title}. {fact.Detail}");

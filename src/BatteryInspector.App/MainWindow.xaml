@@ -29,7 +29,7 @@
             </NavigationView.MenuItems>
             <NavigationView.PaneFooter>
                 <StackPanel Orientation="Horizontal" Spacing="4" Margin="8,0,8,0">
-                    <Button x:Name="CopyButton" Style="{StaticResource QuietButtonStyle}" Click="Copy_Click" ToolTipService.ToolTip="Everything here as plain text, to send to someone who is helping you">
+                    <Button x:Name="CopyButton" Style="{StaticResource QuietButtonStyle}" Click="Copy_Click" AutomationProperties.Name="Copy summary" ToolTipService.ToolTip="Everything here as plain text, to send to someone who is helping you">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon x:Name="CopyIcon" Glyph="&#xE8C8;" FontSize="16" />
                             <TextBlock x:Name="CopyText" Text="Copy summary" />

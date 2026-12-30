@@ -25,7 +25,7 @@
         </StackPanel>
 
         <Grid x:Name="Ruler" Height="52" Margin="0,8,0,4" SizeChanged="OnSizeChanged" AutomationProperties.AccessibilityView="Raw">
-            <Rectangle Height="14" VerticalAlignment="Top" Margin="0,6,0,0" RadiusX="7" RadiusY="7" Fill="{ThemeResource TrackBrush}" />
+            <Rectangle Height="14" VerticalAlignment="Top" Margin="0,6,0,0" RadiusX="7" RadiusY="7" Fill="{ThemeResource TrackBrush}" Stroke="{ThemeResource TrackEdgeBrush}" />
             <Canvas>
                 <Rectangle x:Name="Zone" Canvas.Top="6" Height="14" RadiusX="7" RadiusY="7" Fill="{ThemeResource GoodSoftBrush}" Stroke="{ThemeResource GoodBrush}" StrokeThickness="1" />
                 <TextBlock x:Name="ZoneText" Canvas.Top="32" Style="{StaticResource CaptionSecondaryStyle}" TextWrapping="NoWrap" />

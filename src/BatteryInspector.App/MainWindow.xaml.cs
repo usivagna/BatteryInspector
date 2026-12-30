@@ -7,6 +7,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Graphics;
+using Windows.UI.ViewManagement;
 using Windows.Win32;
 using Windows.Win32.Foundation;
 
@@ -14,6 +15,9 @@ namespace BatteryInspector;
 
 public sealed partial class MainWindow : Window
 {
+    /// <summary>In a narrower window the words next to the copy button would push pages out of sight.</summary>
+    private const double RoomForCopyText = 560;
+
     private readonly PowerMonitor monitor;
     private readonly TrayWindow tray;
     private readonly Settings settings;
@@ -41,6 +45,9 @@ public sealed partial class MainWindow : Window
         {
             NowPage.ShowIconTip();
         }
+
+        var words = new UISettings();
+        SizeChanged += (_, e) => CopyText.Visibility = e.Size.Width < RoomForCopyText * words.TextScaleFactor ? Visibility.Collapsed : Visibility.Visible;
 
         NowPage.Show(monitor);
         HealthPage.Show(monitor);

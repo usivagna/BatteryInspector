@@ -1,9 +1,10 @@
 using System.Globalization;
+using System.Text.RegularExpressions;
 
 namespace BatteryInspector.Core.Insight;
 
 /// <summary>Writes numbers the way people say them.</summary>
-public static class Words
+public static partial class Words
 {
     /// <summary>Watts without decimals, except for the tiny ones that would otherwise all read "0 W" or "1 W".</summary>
     public static string Watts(double watts) => $"{WattNumber(watts)} W";
@@ -38,6 +39,12 @@ public static class Words
             : time.TotalMinutes < 2 ? "a minute"
             : $"about {Duration(TimeSpan.FromMinutes(Math.Round(time.TotalMinutes / step) * step))}";
     }
+
+    /// <summary>Keeps a number and its unit on the same line.</summary>
+    public static string KeepTogether(string text) => BeforeUnit().Replace(text, "\u00A0");
+
+    [GeneratedRegex(@"(?<=\d) (?=(W|Wh|V|h|min|days?)\b)")]
+    private static partial Regex BeforeUnit();
 
     private static string WattNumber(double watts)
     {

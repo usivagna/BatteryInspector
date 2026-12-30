@@ -37,7 +37,7 @@ public sealed partial class HistoryView : UserControl
         if (source.History is { } history)
         {
             TitleText.Text = history.Title;
-            DetailText.Text = history.Detail;
+            DetailText.Text = Words.KeepTogether(history.Detail);
             ChartPanel.Visibility = history.Usage.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
             Days.ItemsSource = history.Days.ToList();
             ShowChart();

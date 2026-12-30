@@ -17,7 +17,7 @@ public sealed partial class SpeedScaleView : UserControl
         TitleText.Text = current.Title;
         ValueText.Text = current.Value;
         Verdict.Show(current.Verdict, current.Severity);
-        ExplanationText.Text = current.Explanation;
+        ExplanationText.Text = Words.KeepTogether(current.Explanation);
         HelpText.Text = current.Help;
         Ruler.Visibility = current.Watts is null ? Visibility.Collapsed : Visibility.Visible;
         Place();

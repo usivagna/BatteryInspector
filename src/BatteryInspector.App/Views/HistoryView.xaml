@@ -21,7 +21,7 @@
                         <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" />
                         <c:Chip Severity="{x:Bind Severity}" Text="{x:Bind views:HistoryView.NameOf(Severity)}" />
                     </StackPanel>
-                    <TextBlock Text="{x:Bind Detail}" Style="{StaticResource SecondaryTextStyle}" />
+                    <TextBlock Text="{x:Bind insight:Words.KeepTogether(Detail)}" Style="{StaticResource SecondaryTextStyle}" />
                     <TextBlock Text="{x:Bind Time}" Style="{StaticResource CaptionSecondaryStyle}" Margin="0,2,0,0" />
                 </StackPanel>
                 <TextBlock Grid.Column="2" Text="{x:Bind Change}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" />

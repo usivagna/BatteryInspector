@@ -38,6 +38,7 @@
             <SolidColorBrush x:Key="AsleepSoftBrush" Color="#1F5650C2" />
             <SolidColorBrush x:Key="RailBrush" Color="#858585" />
             <SolidColorBrush x:Key="TrackBrush" Color="#E3E3E3" />
+            <SolidColorBrush x:Key="TrackEdgeBrush" Color="Transparent" />
             <SolidColorBrush x:Key="PanelBrush" Color="#FFFFFF" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
@@ -68,6 +69,7 @@
             <SolidColorBrush x:Key="AsleepSoftBrush" Color="#33B0ABFA" />
             <SolidColorBrush x:Key="RailBrush" Color="#8C8C8C" />
             <SolidColorBrush x:Key="TrackBrush" Color="#454545" />
+            <SolidColorBrush x:Key="TrackEdgeBrush" Color="Transparent" />
             <SolidColorBrush x:Key="PanelBrush" Color="#2E2E2E" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="HighContrast">
@@ -99,6 +101,7 @@
             <SolidColorBrush x:Key="AsleepSoftBrush" Color="{ThemeResource SystemColorGrayTextColor}" Opacity="0.35" />
             <SolidColorBrush x:Key="RailBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
             <SolidColorBrush x:Key="TrackBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="TrackEdgeBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
             <SolidColorBrush x:Key="PanelBrush" Color="{ThemeResource SystemColorWindowColor}" />
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>

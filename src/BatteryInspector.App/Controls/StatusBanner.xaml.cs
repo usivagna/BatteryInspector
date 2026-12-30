@@ -26,8 +26,8 @@ public sealed partial class StatusBanner : UserControl
     {
         Sign.Show(severity);
         TitleText.Text = title;
-        DetailText.Text = detail;
-        TipText.Text = tip ?? "";
+        DetailText.Text = Words.KeepTogether(detail);
+        TipText.Text = Words.KeepTogether(tip ?? "");
         TipText.Visibility = tip is null ? Visibility.Collapsed : Visibility.Visible;
         LevelText.Text = SeverityIcon.WordFor(severity);
         VisualStateManager.GoToState(this, severity.ToString(), useTransitions: false);
