@@ -7,7 +7,7 @@ namespace BatteryInspector;
 internal enum Request { Window, Flyout }
 
 /// <summary>
-/// Starts as nothing but an icon next to the clock, which takes about 4 MB of memory. WinUI only loads once there is
+/// Starts as nothing but an icon next to the clock, which takes about 7 MB of memory. WinUI only loads once there is
 /// something to show.
 /// </summary>
 internal static class Program

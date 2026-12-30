@@ -51,6 +51,7 @@ SolidCompression=yes
 WizardSelectTasks=Ready to install
 SelectTasksDesc=This takes a few seconds and doesn't change anything else on your laptop.
 SelectTasksLabel2=Battery Inspector puts a number next to the clock that shows how fast your battery charges or empties.
+FinishedHeadingLabel=Battery Inspector is installed
 FinishedLabel=Look for the number next to the clock, at the bottom right of the screen.%n%nIf you can't see it, select the ^ arrow there. You can drag the icon from there onto the taskbar, so that it's always in view.
 ClickFinish=
 

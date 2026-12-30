@@ -22,7 +22,7 @@
     <!-- Keeps compiled XAML in the app's one resource file. Debug builds leave it in loose files, which publishing drops. -->
     <DisableEmbeddedXbf>false</DisableEmbeddedXbf>
 
-    <!-- Compiles to machine code, so that the icon next to the clock takes about 4 MB instead of 40. -->
+    <!-- Compiles to machine code, so that the icon next to the clock takes about 7 MB instead of 40. -->
     <PublishAot>true</PublishAot>
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
     <!-- Program.cs decides when to start WinUI. -->

@@ -91,7 +91,7 @@ On a new laptop there is no record yet. Then the app estimates it from the size 
 
 ## Good to know
 
-- **It's light.** As an icon it takes about 10 MB of memory and practically no processor time. It rests completely while the screen is off.
+- **It's light.** As an icon it takes about 7 MB of memory and practically no processor time. It rests completely while the screen is off.
 - **It's private.** The app never goes online. It keeps its settings, and the charging speeds it has learned, in a small folder on your PC.
 - **It only looks.** It can't change how your laptop charges. If the battery stops at 80%, that is a setting from your laptop's maker.
 - **Laptops differ.** Some batteries don't report their watts or how often they were charged. The app then says so instead of guessing.
