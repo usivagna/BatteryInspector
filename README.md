@@ -6,7 +6,9 @@
 
 Free, for Windows 10 and 11. Works with every kind of charger: USB-C, a round plug or a magnetic one.
 
-<!-- video -->
+**See how it works in two minutes**, with sound and captions:
+
+https://github.com/user-attachments/assets/f77b5c42-5edd-4816-a00e-40b2cd3058f0
 
 ![The app says "Charging normally" with a green check mark. The laptop charges at 36 W, and 25 to 46 W is normal for it.](docs/now.png)
 
