@@ -118,7 +118,42 @@ public class NowTests
         Assert.Equal(Situation.OnBattery, After(0, -10, false).Situation);
         Assert.Equal(Situation.JustPluggedIn, After(2, -10, true).Situation);
         Assert.Equal(Situation.Charging, After(4, 25, true).Situation);
-        Assert.Equal(Situation.LosingCharge, After(20, -10, true).Situation);
+        Assert.Equal(Situation.LosingCharge, After(30, -10, true).Situation);
+    }
+
+    [Fact]
+    public void Slow_start_isnt_a_warning_until_it_has_had_time_to_speed_up()
+    {
+        // What a Surface Laptop 4 does at 12%: 12 W for a minute and a half, and then 21 W.
+        NowInsight After(double minutes, double watts, params UsbCPort[] ports)
+        {
+            var steady = new SteadyWatts();
+            steady.Add(Make.Reading(12, -10, false));
+            NowInsight now = null!;
+            for (double minute = 0; minute <= minutes; minute += 0.5)
+            {
+                PowerReading reading = Make.Reading(12, watts, true, ports) with { Time = Make.Noon.AddMinutes(minute + 0.1) };
+                steady.Add(reading);
+                now = NowInsight.From(reading, steady, UsualPower.Learn(new(), [.. Enumerable.Repeat(29.0, 60)], 46), "Test laptop");
+            }
+            return now;
+        }
+
+        Assert.Equal((Severity.Info, "Charging", "Just started"), (After(1, 12).Severity, After(1, 12).Title, After(1, 12).Speed!.Verdict));
+        Assert.DoesNotContain("min", After(1, 12).Summary);
+        Assert.Equal((Severity.Good, "Charging normally"), (After(1, 21).Severity, After(1, 21).Title));
+        Assert.Equal((Severity.Warning, "Charging slowly"), (After(4, 12).Severity, After(4, 12).Title));
+        Assert.Equal(Severity.Warning, After(1, 12, Make.Charger(5, 3, UsbCCharging.Slow)).Severity);
+    }
+
+    [Fact]
+    public void Charging_while_in_use_is_normal()
+    {
+        // The same laptop takes 15 to 20 W while someone uses it, and 29 W while nobody does.
+        UsualPower usual = UsualPower.Learn(new(), [.. Enumerable.Repeat(29.0, 60)], 46);
+
+        Assert.Equal(["Normal", "Normal", "Slow", "Very slow"],
+            new[] { 29.0, 15.4, 13.7, 5.4 }.Select(watts => Make.Now(Make.Reading(40, watts, true), usual).Speed!.Verdict));
     }
 
     [Fact]

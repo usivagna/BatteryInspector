@@ -85,7 +85,7 @@ If charging goes wrong while the window is closed, you get a notification. You c
 
 ## How it knows what's normal
 
-No laptop tells Windows how fast it should charge. So the app looks at how fast *yours* has charged before, which Windows keeps a record of, and calls it slow when it's well below that. A battery takes less power as it fills up, so what is normal goes down too, most of all above 80%.
+No laptop tells Windows how fast it should charge. So the app looks at how fast *yours* has charged before, which Windows keeps a record of. Charging is slow when it's below half of that. It's normal that it isn't at full speed while you use the laptop, or in the first minutes after you plug it in. A battery also takes less power as it fills up, so what is normal goes down with it, most of all above 80%.
 
 On a new laptop there is no record yet. Then the app estimates it from the size of the battery, and says that it does.
 

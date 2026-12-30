@@ -14,8 +14,8 @@ public readonly record struct WattRange(double Low, double High)
 /// </summary>
 public sealed class UsualPower
 {
-    // Around the speed it usually reaches. Below this it is noticeably slower, for example because the laptop is busy.
-    private const double Low = 0.65;
+    // Around the full speed. A laptop that someone is using often charges at not much more than half of it.
+    private const double Low = 0.5;
     private const double High = 1.2;
 
     /// <summary>Watts into the battery while it is less than three quarters full.</summary>
@@ -55,8 +55,9 @@ public sealed class UsualPower
             speed = earlier.Count >= 3 ? Percentile(earlier, 0.75) : null;
         }
 
-        // A laptop that has only ever met weak chargers would make slow charging look normal.
-        if (speed < design * BySize.Low * Low)
+        // A laptop that has only ever met weak chargers would make slow charging look normal. This little takes more than
+        // four hours to fill a battery.
+        if (speed < design / 4)
         {
             speed = null;
         }

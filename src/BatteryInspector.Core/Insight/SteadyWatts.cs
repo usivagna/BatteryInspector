@@ -8,7 +8,10 @@ namespace BatteryInspector.Core.Insight;
 /// </summary>
 public sealed class SteadyWatts
 {
-    private static readonly TimeSpan Settling = TimeSpan.FromSeconds(12);
+    private static readonly TimeSpan Settling = TimeSpan.FromSeconds(20);
+
+    /// <summary>A Surface Laptop 4 with an almost empty battery takes well over a minute to reach its normal speed.</summary>
+    private static readonly TimeSpan Starting = TimeSpan.FromMinutes(3);
 
     private PowerReading? last;
     private DateTimeOffset since;
@@ -19,6 +22,9 @@ public sealed class SteadyWatts
 
     /// <summary>True for the first moments after plugging in or out, while the battery is still finding its speed.</summary>
     public bool IsSettling => sawChange && last is not null && last.Time - since < Settling;
+
+    /// <summary>True for the first minutes after plugging in, when many laptops charge slowly before they speed up.</summary>
+    public bool IsStarting => sawChange && last is { PluggedIn: true } && last.Time - since < Starting;
 
     public void Add(PowerReading reading)
     {

@@ -134,7 +134,12 @@ public sealed record NowInsight
         UsbCPort? usbC = reading.UsbCPorts?.FirstOrDefault(p => p.TakesPower);
         Situation situation = Judge(reading, steady, usbC);
         double watts = steady.Watts ?? reading.Watts ?? 0;
-        var writer = new Writer(reading, usual, usbC, situation, watts);
+
+        // A slow start says nothing yet, unless Windows already knows that the charger is weak.
+        bool justStarted = situation == Situation.Charging && steady.IsStarting
+            && usbC?.Charging is not (UsbCCharging.Slow or UsbCCharging.VerySlow)
+            && reading.Watts < usual.ChargingAt(reading.Level)?.Low;
+        var writer = new Writer(reading, usual, usbC, situation, watts, justStarted);
         SpeedScale speed = writer.Speed();
         (string title, string detail, string? tip, Severity severity) = writer.Headline(speed.Verdict);
         return new NowInsight
@@ -171,7 +176,7 @@ public sealed record NowInsight
     }
 
     /// <summary>Puts one situation into words.</summary>
-    private sealed class Writer(PowerReading reading, UsualPower usual, UsbCPort? usbC, Situation situation, double watts)
+    private sealed class Writer(PowerReading reading, UsualPower usual, UsbCPort? usbC, Situation situation, double watts, bool justStarted)
     {
         private const string Slow = "Slow", VerySlow = "Very slow", Fast = "Fast", Normal = "Normal";
 
@@ -215,6 +220,10 @@ public sealed record NowInsight
                         "If you didn't expect this, look for a battery or charging limit in your laptop maker's app.", Severity.Info);
             }
 
+            if (justStarted)
+            {
+                return ("Charging", $"{level} full. It has only just started, and often gets faster in the first few minutes.", null, Severity.Info);
+            }
             string progress = $"{level} full{TimeToFull()}.";
             return speed switch
             {
@@ -281,7 +290,8 @@ public sealed record NowInsight
                 Situation.JustPluggedIn => scale with { Verdict = "Checking…" },
                 Situation.LosingCharge => scale with { Verdict = "Losing charge", Severity = Severity.Problem },
                 _ when now is null || normal is null => scale,
-                _ when now < normal.Value.Low / 3 => scale with { Verdict = VerySlow, Severity = Severity.Warning },
+                _ when justStarted => scale with { Verdict = "Just started" },
+                _ when now < normal.Value.Low * 0.4 => scale with { Verdict = VerySlow, Severity = Severity.Warning },
                 _ when now < normal.Value.Low => scale with { Verdict = Slow, Severity = Severity.Warning },
                 _ when now > normal.Value.High => scale with { Verdict = Fast, Severity = Severity.Good },
                 _ => scale with { Verdict = Normal, Severity = Severity.Good },
@@ -382,7 +392,7 @@ public sealed record NowInsight
 
         private string TimeToFull(bool brief = false)
         {
-            if (reading.Full is not { } full || watts <= Trickle)
+            if (reading.Full is not { } full || watts <= Trickle || justStarted)
             {
                 return "";
             }
