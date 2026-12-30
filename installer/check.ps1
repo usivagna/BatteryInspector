@@ -38,7 +38,10 @@ function Get-Icon { [Native.Window]::FindWindow('BatteryInspector.Tray', [NullSt
 function Get-StartEntry { (Get-ItemProperty $runKey -ErrorAction SilentlyContinue).BatteryInspector }
 
 function Install([string] $options = '') {
-    $process = Start-Process $Setup "$silent /LOG=`"$env:TEMP\setup.log`" $options" -Wait -PassThru
+    # Not -Wait, because that also waits for the app when setup starts it again.
+    $process = Start-Process $Setup "$silent /LOG=`"$env:TEMP\setup.log`" $options" -PassThru
+    $null = $process.Handle
+    $process.WaitForExit()
     if ($process.ExitCode) { Get-Content "$env:TEMP\setup.log" | Select-Object -Last 40 }
     Check 'setup finishes' ($process.ExitCode -eq 0)
 }
