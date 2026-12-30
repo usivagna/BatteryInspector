@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- What the battery could hold over the years, as a share of what it held when new. -->
+<UserControl
+    x:Class="BatteryInspector.Controls.TrendChart"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    IsTabStop="False"
+    SizeChanged="OnSizeChanged">
+    <Grid ColumnSpacing="10" RowSpacing="4">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid>
+            <TextBlock x:Name="TopLabel" Text="As new" Style="{StaticResource CaptionSecondaryStyle}" VerticalAlignment="Top" Margin="0,-8,0,0" HorizontalAlignment="Right" />
+            <TextBlock x:Name="BottomLabel" Style="{StaticResource CaptionSecondaryStyle}" VerticalAlignment="Bottom" Margin="0,0,0,-8" HorizontalAlignment="Right" />
+        </Grid>
+        <Grid x:Name="Plot" Grid.Column="1">
+            <Rectangle Height="1" VerticalAlignment="Top" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+            <Rectangle Height="1" VerticalAlignment="Bottom" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+            <Path x:Name="Area" Fill="{ThemeResource InfoSoftBrush}" />
+            <Path x:Name="Curve" Stroke="{ThemeResource InfoBrush}" StrokeThickness="2.5" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+        </Grid>
+        <TextBlock x:Name="FirstLabel" Grid.Row="1" Grid.Column="1" Style="{StaticResource CaptionSecondaryStyle}" />
+        <TextBlock x:Name="LastLabel" Grid.Row="1" Grid.Column="1" Style="{StaticResource CaptionSecondaryStyle}" HorizontalAlignment="Right" />
+    </Grid>
+</UserControl>

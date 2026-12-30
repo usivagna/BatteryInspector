@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="BatteryInspector.Views.NowView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:BatteryInspector.Controls"
+    xmlns:insight="using:BatteryInspector.Core.Insight">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="NumberTemplate" x:DataType="insight:Detail">
+            <Grid ColumnSpacing="16" Padding="0,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="160" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{x:Bind Name}" Style="{StaticResource SecondaryTextStyle}" />
+                <TextBlock Grid.Column="1" Text="{x:Bind Value}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <StackPanel Spacing="16">
+        <InfoBar x:Name="IconTip" IsOpen="False" Visibility="Collapsed" Severity="Informational" Title="See this at any time"
+                 Message="The number next to the clock is how many watts flow into or out of the battery. If you can't see it, select the ^ arrow there and drag the icon onto the taskbar."
+                 Closed="IconTip_Closed" />
+
+        <c:StatusBanner x:Name="Banner" />
+
+        <Border x:Name="MapPanel" Style="{StaticResource PanelStyle}" Padding="20,20">
+            <c:PowerMapView x:Name="Map" />
+        </Border>
+
+        <Border x:Name="SpeedPanel" Style="{StaticResource PanelStyle}" Padding="20,12,20,16">
+            <c:SpeedScaleView x:Name="Speed" />
+        </Border>
+
+        <Border x:Name="FactsPanel" Style="{StaticResource PanelStyle}">
+            <StackPanel>
+                <c:FactRow x:Name="ChargerRow" Glyph="&#xE945;" />
+                <c:FactRow x:Name="LifeRow" Glyph="&#xE916;" HasLine="True" LinkName="Open Battery health" Selected="Health_Selected" />
+                <c:FactRow x:Name="HealthRow" Glyph="&#xE95E;" HasLine="True" LinkName="Open Battery health" Selected="Health_Selected" />
+                <c:FactRow x:Name="SleepRow" Glyph="&#xE708;" HasLine="True" LinkName="Open History" Selected="History_Selected" />
+            </StackPanel>
+        </Border>
+
+        <Expander x:Name="Numbers" Header="Exact numbers" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Expanding="Numbers_Expanding">
+            <ItemsControl x:Name="NumberList" ItemTemplate="{StaticResource NumberTemplate}" IsTabStop="False" />
+        </Expander>
+    </StackPanel>
+</UserControl>

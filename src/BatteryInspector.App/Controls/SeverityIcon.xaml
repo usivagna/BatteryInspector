@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Four signs that look different even without colour: a circle with an i, a circle with a tick, a warning triangle, and
+    a stop sign with a cross.
+-->
+<UserControl
+    x:Class="BatteryInspector.Controls.SeverityIcon"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    IsTabStop="False">
+    <Viewbox>
+        <Grid Width="32" Height="32">
+            <Grid x:Name="InfoSign">
+                <Ellipse Width="30" Height="30" Fill="{ThemeResource InfoSolidBrush}" />
+                <Ellipse Width="4" Height="4" VerticalAlignment="Top" Margin="0,7,0,0" Fill="{ThemeResource MarkBrush}" />
+                <Rectangle Width="3.6" Height="11" VerticalAlignment="Top" Margin="0,13.5,0,0" RadiusX="1.8" RadiusY="1.8" Fill="{ThemeResource MarkBrush}" />
+            </Grid>
+            <Grid x:Name="GoodSign" Visibility="Collapsed">
+                <Ellipse Width="30" Height="30" Fill="{ThemeResource GoodSolidBrush}" />
+                <Path Data="M 9.5,16.5 L 14.2,21.2 L 23,11.5" StrokeThickness="3.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stroke="{ThemeResource MarkBrush}" />
+            </Grid>
+            <Grid x:Name="WarningSign" Visibility="Collapsed">
+                <Path Data="M 16,4 L 29.5,27.5 L 2.5,27.5 Z" StrokeThickness="4" StrokeLineJoin="Round" Fill="{ThemeResource WarningSolidBrush}" Stroke="{ThemeResource WarningSolidBrush}" />
+                <Rectangle Width="3.6" Height="10" VerticalAlignment="Top" Margin="0,10,0,0" RadiusX="1.8" RadiusY="1.8" Fill="{ThemeResource WarningMarkBrush}" />
+                <Ellipse Width="4" Height="4" VerticalAlignment="Top" Margin="0,22,0,0" Fill="{ThemeResource WarningMarkBrush}" />
+            </Grid>
+            <Grid x:Name="ProblemSign" Visibility="Collapsed">
+                <!-- The white rim of a real stop sign, because dark red on a dark panel is hard to see for some people. -->
+                <Path Data="M 10,1.2 L 22,1.2 L 30.8,10 L 30.8,22 L 22,30.8 L 10,30.8 L 1.2,22 L 1.2,10 Z" StrokeThickness="2.2" StrokeLineJoin="Round"
+                      Fill="{ThemeResource ProblemSolidBrush}" Stroke="{ThemeResource MarkBrush}" />
+                <Path Data="M 11,11 L 21,21 M 21,11 L 11,21" StrokeThickness="3.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Stroke="{ThemeResource MarkBrush}" />
+            </Grid>
+        </Grid>
+    </Viewbox>
+</UserControl>

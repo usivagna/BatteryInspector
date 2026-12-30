@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- A line between two cards, with an arrow the way the power flows and the watts beside it. -->
+<UserControl
+    x:Class="BatteryInspector.Controls.Wire"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:BatteryInspector.Controls"
+    IsTabStop="False">
+    <Grid x:Name="Root">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="Severities">
+                <VisualState x:Name="Idle">
+                    <VisualState.Setters>
+                        <Setter Target="Across.Stroke" Value="{ThemeResource RailBrush}" />
+                        <Setter Target="Across.StrokeThickness" Value="2" />
+                        <Setter Target="Down.Stroke" Value="{ThemeResource RailBrush}" />
+                        <Setter Target="Down.StrokeThickness" Value="2" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Info" />
+                <VisualState x:Name="Good">
+                    <VisualState.Setters>
+                        <Setter Target="Across.Stroke" Value="{ThemeResource GoodBrush}" />
+                        <Setter Target="AcrossArrow.Stroke" Value="{ThemeResource GoodBrush}" />
+                        <Setter Target="Down.Stroke" Value="{ThemeResource GoodBrush}" />
+                        <Setter Target="DownArrow.Stroke" Value="{ThemeResource GoodBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Warning">
+                    <VisualState.Setters>
+                        <Setter Target="Across.Stroke" Value="{ThemeResource WarningBrush}" />
+                        <Setter Target="AcrossArrow.Stroke" Value="{ThemeResource WarningBrush}" />
+                        <Setter Target="Down.Stroke" Value="{ThemeResource WarningBrush}" />
+                        <Setter Target="DownArrow.Stroke" Value="{ThemeResource WarningBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Problem">
+                    <VisualState.Setters>
+                        <Setter Target="Across.Stroke" Value="{ThemeResource ProblemBrush}" />
+                        <Setter Target="AcrossArrow.Stroke" Value="{ThemeResource ProblemBrush}" />
+                        <Setter Target="Down.Stroke" Value="{ThemeResource ProblemBrush}" />
+                        <Setter Target="DownArrow.Stroke" Value="{ThemeResource ProblemBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <!-- Side by side. The rows above and below are equally high, which keeps the line level with the cards. -->
+        <Grid x:Name="AcrossPart" Width="104" Padding="8,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="16" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <c:Chip x:Name="AcrossChip" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,2" />
+            <Line x:Name="Across" Grid.Row="1" X2="1" Stretch="Fill" VerticalAlignment="Center" StrokeThickness="4" Stroke="{ThemeResource InfoBrush}" />
+            <Path x:Name="AcrossArrow" Grid.Row="1" Data="M 0,0 L 7,7 L 0,14" VerticalAlignment="Center" StrokeThickness="4"
+                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stroke="{ThemeResource InfoBrush}" />
+        </Grid>
+
+        <!-- Below each other, when the window is narrow. -->
+        <Grid x:Name="DownPart" Height="46" Padding="0,6" Visibility="Collapsed">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Line x:Name="Down" Grid.Column="1" Y2="1" Stretch="Fill" HorizontalAlignment="Center" StrokeThickness="4" Stroke="{ThemeResource InfoBrush}" />
+            <Path x:Name="DownArrow" Grid.Column="1" Data="M 0,0 L 7,7 L 14,0" HorizontalAlignment="Center" StrokeThickness="4"
+                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stroke="{ThemeResource InfoBrush}" />
+            <c:Chip x:Name="DownChip" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="8,0,0,0" />
+        </Grid>
+    </Grid>
+</UserControl>

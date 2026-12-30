@@ -1,0 +1,1371 @@
+{
+ "pcName": "Contoso Laptop 14",
+ "made": "2026-12-16T15:20:00",
+ "moments": [
+  {
+   "name": "On battery",
+   "reading": {
+    "pluggedIn": false,
+    "windowsLevel": 37,
+    "batteries": [
+     {
+      "name": "CT-B1457",
+      "maker": "Contoso",
+      "chemistry": "LiP",
+      "made": "2025-10-06",
+      "designCapacity": 57000,
+      "fullCapacity": 52440,
+      "remaining": 19180,
+      "level": 36.57565700077062,
+      "rate": -8200,
+      "millivolts": 15620,
+      "chargeCycles": 143,
+      "celsius": 31,
+      "charging": false,
+      "discharging": true
+     }
+    ],
+    "usbCPorts": [
+     {
+      "number": 1,
+      "canCharge": true,
+      "connected": false,
+      "takesPower": false,
+      "charging": "unknown",
+      "agreed": null,
+      "offers": []
+     },
+     {
+      "number": 2,
+      "canCharge": true,
+      "connected": false,
+      "takesPower": false,
+      "charging": "unknown",
+      "agreed": null,
+      "offers": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "Phone charger",
+   "reading": {
+    "pluggedIn": true,
+    "windowsLevel": 36,
+    "batteries": [
+     {
+      "name": "CT-B1457",
+      "maker": "Contoso",
+      "chemistry": "LiP",
+      "made": "2025-10-06",
+      "designCapacity": 57000,
+      "fullCapacity": 52440,
+      "remaining": 18656,
+      "level": 35.57565700077062,
+      "rate": -4100,
+      "millivolts": 15620,
+      "chargeCycles": 143,
+      "celsius": 31,
+      "charging": false,
+      "discharging": true
+     }
+    ],
+    "usbCPorts": [
+     {
+      "number": 1,
+      "canCharge": true,
+      "connected": true,
+      "takesPower": true,
+      "charging": "verySlow",
+      "agreed": {
+       "volts": 5,
+       "amps": 3
+      },
+      "offers": [
+       {
+        "volts": 5,
+        "amps": 3
+       }
+      ]
+     },
+     {
+      "number": 2,
+      "canCharge": true,
+      "connected": false,
+      "takesPower": false,
+      "charging": "unknown",
+      "agreed": null,
+      "offers": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "USB-C charger",
+   "reading": {
+    "pluggedIn": true,
+    "windowsLevel": 37,
+    "batteries": [
+     {
+      "name": "CT-B1457",
+      "maker": "Contoso",
+      "chemistry": "LiP",
+      "made": "2025-10-06",
+      "designCapacity": 57000,
+      "fullCapacity": 52440,
+      "remaining": 19180,
+      "level": 36.57565700077062,
+      "rate": 36400,
+      "millivolts": 15620,
+      "chargeCycles": 143,
+      "celsius": 31,
+      "charging": true,
+      "discharging": false
+     }
+    ],
+    "usbCPorts": [
+     {
+      "number": 1,
+      "canCharge": true,
+      "connected": true,
+      "takesPower": true,
+      "charging": "normal",
+      "agreed": {
+       "volts": 20,
+       "amps": 3.25
+      },
+      "offers": [
+       {
+        "volts": 5,
+        "amps": 3
+       },
+       {
+        "volts": 9,
+        "amps": 3
+       },
+       {
+        "volts": 15,
+        "amps": 3
+       },
+       {
+        "volts": 20,
+        "amps": 3.25
+       }
+      ]
+     },
+     {
+      "number": 2,
+      "canCharge": true,
+      "connected": false,
+      "takesPower": false,
+      "charging": "unknown",
+      "agreed": null,
+      "offers": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "The laptop's own charger",
+   "reading": {
+    "pluggedIn": true,
+    "windowsLevel": 37,
+    "batteries": [
+     {
+      "name": "CT-B1457",
+      "maker": "Contoso",
+      "chemistry": "LiP",
+      "made": "2025-10-06",
+      "designCapacity": 57000,
+      "fullCapacity": 52440,
+      "remaining": 19180,
+      "level": 36.57565700077062,
+      "rate": 38700,
+      "millivolts": 15620,
+      "chargeCycles": 143,
+      "celsius": 31,
+      "charging": true,
+      "discharging": false
+     }
+    ],
+    "usbCPorts": [
+     {
+      "number": 1,
+      "canCharge": true,
+      "connected": false,
+      "takesPower": false,
+      "charging": "unknown",
+      "agreed": null,
+      "offers": []
+     },
+     {
+      "number": 2,
+      "canCharge": true,
+      "connected": false,
+      "takesPower": false,
+      "charging": "unknown",
+      "agreed": null,
+      "offers": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "A slow USB-C charger",
+   "reading": {
+    "pluggedIn": true,
+    "windowsLevel": 37,
+    "batteries": [
+     {
+      "name": "CT-B1457",
+      "maker": "Contoso",
+      "chemistry": "LiP",
+      "made": "2025-10-06",
+      "designCapacity": 57000,
+      "fullCapacity": 52440,
+      "remaining": 19180,
+      "level": 36.57565700077062,
+      "rate": 13600,
+      "millivolts": 15620,
+      "chargeCycles": 143,
+      "celsius": 31,
+      "charging": true,
+      "discharging": false
+     }
+    ],
+    "usbCPorts": [
+     {
+      "number": 1,
+      "canCharge": true,
+      "connected": true,
+      "takesPower": true,
+      "charging": "slow",
+      "agreed": {
+       "volts": 9,
+       "amps": 3
+      },
+      "offers": [
+       {
+        "volts": 5,
+        "amps": 3
+       },
+       {
+        "volts": 9,
+        "amps": 3
+       }
+      ]
+     },
+     {
+      "number": 2,
+      "canCharge": true,
+      "connected": false,
+      "takesPower": false,
+      "charging": "unknown",
+      "agreed": null,
+      "offers": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "Almost full",
+   "reading": {
+    "pluggedIn": true,
+    "windowsLevel": 92,
+    "batteries": [
+     {
+      "name": "CT-B1457",
+      "maker": "Contoso",
+      "chemistry": "LiP",
+      "made": "2025-10-06",
+      "designCapacity": 57000,
+      "fullCapacity": 52440,
+      "remaining": 48245,
+      "level": 92,
+      "rate": 14200,
+      "millivolts": 15620,
+      "chargeCycles": 143,
+      "celsius": 31,
+      "charging": true,
+      "discharging": false
+     }
+    ],
+    "usbCPorts": [
+     {
+      "number": 1,
+      "canCharge": true,
+      "connected": true,
+      "takesPower": true,
+      "charging": "normal",
+      "agreed": {
+       "volts": 20,
+       "amps": 3.25
+      },
+      "offers": [
+       {
+        "volts": 5,
+        "amps": 3
+       },
+       {
+        "volts": 9,
+        "amps": 3
+       },
+       {
+        "volts": 15,
+        "amps": 3
+       },
+       {
+        "volts": 20,
+        "amps": 3.25
+       }
+      ]
+     },
+     {
+      "number": 2,
+      "canCharge": true,
+      "connected": false,
+      "takesPower": false,
+      "charging": "unknown",
+      "agreed": null,
+      "offers": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "Fully charged",
+   "reading": {
+    "pluggedIn": true,
+    "windowsLevel": 100,
+    "batteries": [
+     {
+      "name": "CT-B1457",
+      "maker": "Contoso",
+      "chemistry": "LiP",
+      "made": "2025-10-06",
+      "designCapacity": 57000,
+      "fullCapacity": 52440,
+      "remaining": 52440,
+      "level": 100,
+      "rate": 0,
+      "millivolts": 15620,
+      "chargeCycles": 143,
+      "celsius": 31,
+      "charging": false,
+      "discharging": false
+     }
+    ],
+    "usbCPorts": [
+     {
+      "number": 1,
+      "canCharge": true,
+      "connected": true,
+      "takesPower": true,
+      "charging": "normal",
+      "agreed": {
+       "volts": 20,
+       "amps": 3.25
+      },
+      "offers": [
+       {
+        "volts": 5,
+        "amps": 3
+       },
+       {
+        "volts": 9,
+        "amps": 3
+       },
+       {
+        "volts": 15,
+        "amps": 3
+       },
+       {
+        "volts": 20,
+        "amps": 3.25
+       }
+      ]
+     },
+     {
+      "number": 2,
+      "canCharge": true,
+      "connected": false,
+      "takesPower": false,
+      "charging": "unknown",
+      "agreed": null,
+      "offers": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "Charging limit",
+   "reading": {
+    "pluggedIn": true,
+    "windowsLevel": 80,
+    "batteries": [
+     {
+      "name": "CT-B1457",
+      "maker": "Contoso",
+      "chemistry": "LiP",
+      "made": "2025-10-06",
+      "designCapacity": 57000,
+      "fullCapacity": 52440,
+      "remaining": 41952,
+      "level": 80,
+      "rate": 0,
+      "millivolts": 15620,
+      "chargeCycles": 143,
+      "celsius": 31,
+      "charging": false,
+      "discharging": false
+     }
+    ],
+    "usbCPorts": [
+     {
+      "number": 1,
+      "canCharge": true,
+      "connected": true,
+      "takesPower": true,
+      "charging": "normal",
+      "agreed": {
+       "volts": 20,
+       "amps": 3.25
+      },
+      "offers": [
+       {
+        "volts": 5,
+        "amps": 3
+       },
+       {
+        "volts": 9,
+        "amps": 3
+       },
+       {
+        "volts": 15,
+        "amps": 3
+       },
+       {
+        "volts": 20,
+        "amps": 3.25
+       }
+      ]
+     },
+     {
+      "number": 2,
+      "canCharge": true,
+      "connected": false,
+      "takesPower": false,
+      "charging": "unknown",
+      "agreed": null,
+      "offers": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "Charger too weak to use",
+   "reading": {
+    "pluggedIn": false,
+    "windowsLevel": 37,
+    "batteries": [
+     {
+      "name": "CT-B1457",
+      "maker": "Contoso",
+      "chemistry": "LiP",
+      "made": "2025-10-06",
+      "designCapacity": 57000,
+      "fullCapacity": 52440,
+      "remaining": 19180,
+      "level": 36.57565700077062,
+      "rate": -8800,
+      "millivolts": 15620,
+      "chargeCycles": 143,
+      "celsius": 31,
+      "charging": false,
+      "discharging": true
+     }
+    ],
+    "usbCPorts": [
+     {
+      "number": 1,
+      "canCharge": true,
+      "connected": true,
+      "takesPower": true,
+      "charging": "notCharging",
+      "agreed": {
+       "volts": 5,
+       "amps": 0.5
+      },
+      "offers": []
+     },
+     {
+      "number": 2,
+      "canCharge": true,
+      "connected": false,
+      "takesPower": false,
+      "charging": "unknown",
+      "agreed": null,
+      "offers": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "Almost empty",
+   "reading": {
+    "pluggedIn": false,
+    "windowsLevel": 7,
+    "batteries": [
+     {
+      "name": "CT-B1457",
+      "maker": "Contoso",
+      "chemistry": "LiP",
+      "made": "2025-10-06",
+      "designCapacity": 57000,
+      "fullCapacity": 52440,
+      "remaining": 3671,
+      "level": 7,
+      "rate": -9600,
+      "millivolts": 15620,
+      "chargeCycles": 143,
+      "celsius": 31,
+      "charging": false,
+      "discharging": true
+     }
+    ],
+    "usbCPorts": [
+     {
+      "number": 1,
+      "canCharge": true,
+      "connected": false,
+      "takesPower": false,
+      "charging": "unknown",
+      "agreed": null,
+      "offers": []
+     },
+     {
+      "number": 2,
+      "canCharge": true,
+      "connected": false,
+      "takesPower": false,
+      "charging": "unknown",
+      "agreed": null,
+      "offers": []
+     }
+    ]
+   }
+  }
+ ],
+ "history": {
+  "fullChargeLasts": "06:05:00",
+  "newChargeLasted": "06:38:00",
+  "capacity": [
+   {
+    "date": "2025-10-22",
+    "fullCapacity": 56880,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2025-10-29",
+    "fullCapacity": 56680,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2025-11-05",
+    "fullCapacity": 56700,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2025-11-12",
+    "fullCapacity": 56490,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2025-11-19",
+    "fullCapacity": 56350,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2025-11-26",
+    "fullCapacity": 56400,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2025-12-03",
+    "fullCapacity": 56540,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2025-12-10",
+    "fullCapacity": 56400,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2025-12-17",
+    "fullCapacity": 56300,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2025-12-24",
+    "fullCapacity": 55970,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2025-12-31",
+    "fullCapacity": 56020,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-01-07",
+    "fullCapacity": 55820,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-01-14",
+    "fullCapacity": 55690,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-01-21",
+    "fullCapacity": 55580,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-01-28",
+    "fullCapacity": 55550,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-02-04",
+    "fullCapacity": 55790,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-02-11",
+    "fullCapacity": 55660,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-02-18",
+    "fullCapacity": 55570,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-02-25",
+    "fullCapacity": 55490,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-03-04",
+    "fullCapacity": 55150,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-03-11",
+    "fullCapacity": 55120,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-03-18",
+    "fullCapacity": 55190,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-03-25",
+    "fullCapacity": 55160,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-04-01",
+    "fullCapacity": 55140,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-04-08",
+    "fullCapacity": 55070,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-04-15",
+    "fullCapacity": 54650,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-04-22",
+    "fullCapacity": 54810,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-04-29",
+    "fullCapacity": 54760,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-05-06",
+    "fullCapacity": 54620,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-05-13",
+    "fullCapacity": 54400,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-05-20",
+    "fullCapacity": 54460,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-05-27",
+    "fullCapacity": 54220,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-06-03",
+    "fullCapacity": 54520,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-06-10",
+    "fullCapacity": 54420,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-06-17",
+    "fullCapacity": 54210,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-06-24",
+    "fullCapacity": 54030,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-07-01",
+    "fullCapacity": 54220,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-07-08",
+    "fullCapacity": 54010,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-07-15",
+    "fullCapacity": 54070,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-07-22",
+    "fullCapacity": 53990,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-07-29",
+    "fullCapacity": 53770,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-08-05",
+    "fullCapacity": 53660,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-08-12",
+    "fullCapacity": 53680,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-08-19",
+    "fullCapacity": 53530,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-08-26",
+    "fullCapacity": 53350,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-09-02",
+    "fullCapacity": 53350,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-09-09",
+    "fullCapacity": 53500,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-09-16",
+    "fullCapacity": 53100,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-09-23",
+    "fullCapacity": 53030,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-09-30",
+    "fullCapacity": 53210,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-10-07",
+    "fullCapacity": 53000,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-10-14",
+    "fullCapacity": 53040,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-10-21",
+    "fullCapacity": 52950,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-10-28",
+    "fullCapacity": 52830,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-11-04",
+    "fullCapacity": 53040,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-11-11",
+    "fullCapacity": 52640,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-11-18",
+    "fullCapacity": 52660,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-11-25",
+    "fullCapacity": 52510,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-12-02",
+    "fullCapacity": 52630,
+    "designCapacity": 57000
+   },
+   {
+    "date": "2026-12-09",
+    "fullCapacity": 52410,
+    "designCapacity": 57000
+   }
+  ],
+  "events": [
+   {
+    "time": "2026-12-10T10:50:00",
+    "kind": "standbyStarted",
+    "code": 15
+   },
+   {
+    "time": "2026-12-10T11:45:00",
+    "kind": "standbyEnded",
+    "code": 15
+   },
+   {
+    "time": "2026-12-10T16:26:00",
+    "kind": "standbyStarted",
+    "code": 15
+   },
+   {
+    "time": "2026-12-11T08:05:00",
+    "kind": "standbyEnded",
+    "code": 15
+   },
+   {
+    "time": "2026-12-11T11:38:00",
+    "kind": "standbyStarted",
+    "code": 15
+   },
+   {
+    "time": "2026-12-11T12:18:00",
+    "kind": "standbyEnded",
+    "code": 31
+   },
+   {
+    "time": "2026-12-11T22:30:00",
+    "kind": "standbyStarted",
+    "code": 15
+   },
+   {
+    "time": "2026-12-12T10:20:00",
+    "kind": "standbyEnded",
+    "code": 15
+   },
+   {
+    "time": "2026-12-12T12:40:00",
+    "kind": "standbyStarted",
+    "code": 15
+   },
+   {
+    "time": "2026-12-12T15:40:00",
+    "kind": "standbyEnded",
+    "code": 15
+   },
+   {
+    "time": "2026-12-12T18:36:00",
+    "kind": "standbyStarted",
+    "code": 15
+   },
+   {
+    "time": "2026-12-13T09:45:00",
+    "kind": "standbyEnded",
+    "code": 15
+   },
+   {
+    "time": "2026-12-14T08:14:40",
+    "kind": "started",
+    "code": 0
+   },
+   {
+    "time": "2026-12-14T09:30:00",
+    "kind": "standbyStarted",
+    "code": 15
+   },
+   {
+    "time": "2026-12-14T10:05:00",
+    "kind": "standbyEnded",
+    "code": 33
+   },
+   {
+    "time": "2026-12-14T20:55:00",
+    "kind": "standbyStarted",
+    "code": 15
+   },
+   {
+    "time": "2026-12-15T07:50:00",
+    "kind": "standbyEnded",
+    "code": 15
+   },
+   {
+    "time": "2026-12-15T11:46:00",
+    "kind": "standbyStarted",
+    "code": 15
+   },
+   {
+    "time": "2026-12-15T12:36:00",
+    "kind": "standbyEnded",
+    "code": 15
+   },
+   {
+    "time": "2026-12-15T21:55:00",
+    "kind": "standbyStarted",
+    "code": 15
+   },
+   {
+    "time": "2026-12-16T08:10:00",
+    "kind": "standbyEnded",
+    "code": 15
+   },
+   {
+    "time": "2026-12-16T10:15:00",
+    "kind": "standbyStarted",
+    "code": 15
+   },
+   {
+    "time": "2026-12-16T11:00:00",
+    "kind": "standbyEnded",
+    "code": 15
+   }
+  ],
+  "usage": [
+   {
+    "start": "2026-12-10T08:40:00",
+    "end": "2026-12-10T10:50:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 50870,
+    "endCapacity": 32670,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-10T10:50:00",
+    "end": "2026-12-10T11:45:00",
+    "kind": "asleep",
+    "pluggedIn": false,
+    "startCapacity": 32670,
+    "endCapacity": 32430,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-10T11:45:00",
+    "end": "2026-12-10T13:20:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 32430,
+    "endCapacity": 16430,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-10T13:20:00",
+    "end": "2026-12-10T14:16:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 16430,
+    "endCapacity": 47870,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-10T14:16:00",
+    "end": "2026-12-10T16:26:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 47870,
+    "endCapacity": 32270,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-10T16:26:00",
+    "end": "2026-12-11T08:05:00",
+    "kind": "asleep",
+    "pluggedIn": false,
+    "startCapacity": 32270,
+    "endCapacity": 28580,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-11T08:05:00",
+    "end": "2026-12-11T08:48:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 28580,
+    "endCapacity": 49310,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-11T08:48:00",
+    "end": "2026-12-11T11:38:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 49310,
+    "endCapacity": 24380,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-11T11:38:00",
+    "end": "2026-12-11T12:18:00",
+    "kind": "asleep",
+    "pluggedIn": false,
+    "startCapacity": 24380,
+    "endCapacity": 24240,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-11T12:18:00",
+    "end": "2026-12-11T14:08:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 24240,
+    "endCapacity": 2970,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-11T14:08:00",
+    "end": "2026-12-11T15:20:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 2970,
+    "endCapacity": 46280,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-11T15:20:00",
+    "end": "2026-12-11T16:05:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 46280,
+    "endCapacity": 41180,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-11T16:05:00",
+    "end": "2026-12-11T22:30:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 41180,
+    "endCapacity": 52440,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-11T22:30:00",
+    "end": "2026-12-12T10:20:00",
+    "kind": "asleep",
+    "pluggedIn": false,
+    "startCapacity": 52440,
+    "endCapacity": 49960,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-12T10:20:00",
+    "end": "2026-12-12T12:40:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 49960,
+    "endCapacity": 33860,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-12T12:40:00",
+    "end": "2026-12-12T15:40:00",
+    "kind": "asleep",
+    "pluggedIn": false,
+    "startCapacity": 33860,
+    "endCapacity": 33070,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-12T15:40:00",
+    "end": "2026-12-12T17:30:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 33070,
+    "endCapacity": 15840,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-12T17:30:00",
+    "end": "2026-12-12T18:36:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 15840,
+    "endCapacity": 49870,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-12T18:36:00",
+    "end": "2026-12-13T09:45:00",
+    "kind": "asleep",
+    "pluggedIn": false,
+    "startCapacity": 49870,
+    "endCapacity": 45890,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-13T09:45:00",
+    "end": "2026-12-13T13:05:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 45890,
+    "endCapacity": 20230,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-13T13:05:00",
+    "end": "2026-12-13T13:57:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 20230,
+    "endCapacity": 48380,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-13T13:57:00",
+    "end": "2026-12-13T15:32:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 48380,
+    "endCapacity": 27950,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-13T15:32:00",
+    "end": "2026-12-14T08:15:00",
+    "kind": "suspended",
+    "pluggedIn": false,
+    "startCapacity": 27950,
+    "endCapacity": 27950,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-14T08:15:00",
+    "end": "2026-12-14T09:30:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 27950,
+    "endCapacity": 17830,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-14T09:30:00",
+    "end": "2026-12-14T10:05:00",
+    "kind": "asleep",
+    "pluggedIn": false,
+    "startCapacity": 17830,
+    "endCapacity": 17640,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-14T10:05:00",
+    "end": "2026-12-14T10:45:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 17640,
+    "endCapacity": 10440,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-14T10:45:00",
+    "end": "2026-12-14T11:33:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 10440,
+    "endCapacity": 6120,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-14T11:33:00",
+    "end": "2026-12-14T11:48:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 6120,
+    "endCapacity": 3800,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-14T11:48:00",
+    "end": "2026-12-14T19:00:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 3800,
+    "endCapacity": 52440,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-14T19:00:00",
+    "end": "2026-12-14T20:55:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 52440,
+    "endCapacity": 37300,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-14T20:55:00",
+    "end": "2026-12-15T07:50:00",
+    "kind": "asleep",
+    "pluggedIn": false,
+    "startCapacity": 37300,
+    "endCapacity": 22410,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-15T07:50:00",
+    "end": "2026-12-15T08:41:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 22410,
+    "endCapacity": 48950,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-15T08:41:00",
+    "end": "2026-12-15T11:46:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 48950,
+    "endCapacity": 21510,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-15T11:46:00",
+    "end": "2026-12-15T12:36:00",
+    "kind": "asleep",
+    "pluggedIn": false,
+    "startCapacity": 21510,
+    "endCapacity": 21290,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-15T12:36:00",
+    "end": "2026-12-15T13:26:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 21290,
+    "endCapacity": 9790,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-15T13:26:00",
+    "end": "2026-12-15T21:15:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 9790,
+    "endCapacity": 52440,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-15T21:15:00",
+    "end": "2026-12-15T21:55:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 52440,
+    "endCapacity": 47510,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-15T21:55:00",
+    "end": "2026-12-16T08:10:00",
+    "kind": "asleep",
+    "pluggedIn": false,
+    "startCapacity": 47510,
+    "endCapacity": 45090,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-16T08:10:00",
+    "end": "2026-12-16T10:15:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 45090,
+    "endCapacity": 27800,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-16T10:15:00",
+    "end": "2026-12-16T11:00:00",
+    "kind": "asleep",
+    "pluggedIn": false,
+    "startCapacity": 27800,
+    "endCapacity": 27640,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-16T11:00:00",
+    "end": "2026-12-16T12:00:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 27640,
+    "endCapacity": 18640,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-16T12:00:00",
+    "end": "2026-12-16T12:38:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 18640,
+    "endCapacity": 42400,
+    "fullCapacity": 52440
+   },
+   {
+    "start": "2026-12-16T12:38:00",
+    "end": "2026-12-16T15:20:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 42400,
+    "endCapacity": 19180,
+    "fullCapacity": 52440
+   }
+  ]
+ }
+}

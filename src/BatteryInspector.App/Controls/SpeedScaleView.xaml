@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- The current watts on a scale, with what is normal shaded. -->
+<UserControl
+    x:Class="BatteryInspector.Controls.SpeedScaleView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:BatteryInspector.Controls"
+    IsTabStop="False">
+    <StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="2">
+            <TextBlock x:Name="TitleText" Style="{StaticResource SectionTitleStyle}" VerticalAlignment="Center" />
+            <Button x:Name="HelpButton" Style="{StaticResource QuietButtonStyle}" Padding="6" AutomationProperties.Name="What does this mean?" ToolTipService.ToolTip="What does this mean?">
+                <FontIcon Glyph="&#xE946;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Button.Flyout>
+                    <Flyout>
+                        <TextBlock x:Name="HelpText" MaxWidth="320" TextWrapping="Wrap" />
+                    </Flyout>
+                </Button.Flyout>
+            </Button>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Spacing="12">
+            <TextBlock x:Name="ValueText" Style="{StaticResource TitleTextBlockStyle}" TextWrapping="NoWrap" AutomationProperties.LiveSetting="Off" />
+            <c:Chip x:Name="Verdict" VerticalAlignment="Center" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <Grid x:Name="Ruler" Height="52" Margin="0,8,0,4" SizeChanged="OnSizeChanged" AutomationProperties.AccessibilityView="Raw">
+            <Rectangle Height="14" VerticalAlignment="Top" Margin="0,6,0,0" RadiusX="7" RadiusY="7" Fill="{ThemeResource TrackBrush}" />
+            <Canvas>
+                <Rectangle x:Name="Zone" Canvas.Top="6" Height="14" RadiusX="7" RadiusY="7" Fill="{ThemeResource GoodSoftBrush}" Stroke="{ThemeResource GoodBrush}" StrokeThickness="1" />
+                <TextBlock x:Name="ZoneText" Canvas.Top="32" Style="{StaticResource CaptionSecondaryStyle}" TextWrapping="NoWrap" />
+                <!-- The ring keeps the marker apart from whatever is behind it. -->
+                <Rectangle x:Name="Marker" Width="10" Height="26" RadiusX="5" RadiusY="5" StrokeThickness="2" Fill="{ThemeResource TextFillColorPrimaryBrush}" Stroke="{ThemeResource PanelBrush}" />
+            </Canvas>
+        </Grid>
+
+        <TextBlock x:Name="ExplanationText" Style="{StaticResource SecondaryTextStyle}" />
+    </StackPanel>
+</UserControl>

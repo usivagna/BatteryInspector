@@ -1,0 +1,15 @@
+# Build output
+bin/
+obj/
+publish/
+TestResults/
+*.binlog
+
+# Editors
+.vs/
+.idea/
+.vscode/
+*.user
+
+# Windows
+Thumbs.db

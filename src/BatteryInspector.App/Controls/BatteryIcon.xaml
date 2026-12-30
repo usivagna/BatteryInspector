@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- A battery that is as full as the real one. -->
+<UserControl
+    x:Class="BatteryInspector.Controls.BatteryIcon"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    AutomationProperties.AccessibilityView="Raw"
+    IsTabStop="False">
+    <Viewbox>
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="Severities">
+                <VisualState x:Name="Info" />
+                <VisualState x:Name="Good">
+                    <VisualState.Setters>
+                        <Setter Target="Charge.Fill" Value="{ThemeResource GoodBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Warning">
+                    <VisualState.Setters>
+                        <Setter Target="Charge.Fill" Value="{ThemeResource WarningBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Problem">
+                    <VisualState.Setters>
+                        <Setter Target="Charge.Fill" Value="{ThemeResource ProblemBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <Grid Width="58" Height="28">
+            <Rectangle Width="54" HorizontalAlignment="Left" RadiusX="6" RadiusY="6" StrokeThickness="2" Stroke="{ThemeResource TextFillColorPrimaryBrush}" />
+            <Rectangle Width="3" Height="12" HorizontalAlignment="Right" RadiusX="1.5" RadiusY="1.5" Fill="{ThemeResource TextFillColorPrimaryBrush}" />
+            <Rectangle x:Name="Charge" Height="20" HorizontalAlignment="Left" Margin="4,0,0,0" RadiusX="3" RadiusY="3" Fill="{ThemeResource InfoBrush}" />
+            <!-- The outline keeps the bolt visible on both the full and the empty part. -->
+            <Path x:Name="Bolt" Visibility="Collapsed" Margin="18,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                  Data="M 11,0 L 0,13 L 7.5,13 L 5.5,23 L 17,9.5 L 9.5,9.5 Z" StrokeThickness="2.5" StrokeLineJoin="Round"
+                  Fill="{ThemeResource TextFillColorPrimaryBrush}" Stroke="{ThemeResource PanelBrush}" />
+        </Grid>
+    </Viewbox>
+</UserControl>

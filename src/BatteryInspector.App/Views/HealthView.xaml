@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="BatteryInspector.Views.HealthView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:BatteryInspector.Controls">
+
+    <StackPanel Spacing="16">
+        <c:StatusBanner x:Name="Banner" />
+
+        <!-- The whole bar is what it held when new. The battery can only fill the solid part now. -->
+        <Border x:Name="CapacityPanel" Style="{StaticResource PanelStyle}" Padding="20,16,20,18">
+            <StackPanel Spacing="10">
+                <TextBlock Text="What it can hold" Style="{StaticResource SectionTitleStyle}" />
+                <Grid Height="36" AutomationProperties.AccessibilityView="Raw">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition x:Name="NowColumn" />
+                        <ColumnDefinition x:Name="LostColumn" />
+                    </Grid.ColumnDefinitions>
+                    <Rectangle Grid.ColumnSpan="2" RadiusX="6" RadiusY="6" StrokeThickness="1.5" StrokeDashArray="3,3" Stroke="{ThemeResource RailBrush}" />
+                    <Rectangle x:Name="NowBar" RadiusX="6" RadiusY="6" Fill="{ThemeResource InfoBrush}" />
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock x:Name="NowText" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="when fully charged now" Style="{StaticResource SecondaryTextStyle}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock x:Name="NewText" Style="{StaticResource BodyStrongTextBlockStyle}" TextAlignment="Right" />
+                        <TextBlock Text="when it was new" Style="{StaticResource SecondaryTextStyle}" TextAlignment="Right" />
+                    </StackPanel>
+                </Grid>
+                <TextBlock Text="Watt-hours (Wh) are like the size of a fuel tank. The more a battery holds, the longer it lasts." Style="{StaticResource SecondaryTextStyle}" />
+            </StackPanel>
+        </Border>
+
+        <Border x:Name="FactsPanel" Style="{StaticResource PanelStyle}">
+            <StackPanel x:Name="Facts" />
+        </Border>
+
+        <Border x:Name="TrendPanel" Style="{StaticResource PanelStyle}" Padding="20,16">
+            <StackPanel Spacing="12">
+                <TextBlock Text="How it has changed" Style="{StaticResource SectionTitleStyle}" />
+                <c:TrendChart x:Name="Trend" Height="150" />
+            </StackPanel>
+        </Border>
+
+        <Border x:Name="CarePanel" Style="{StaticResource PanelStyle}" Padding="20,16">
+            <StackPanel Spacing="10">
+                <TextBlock Text="Help it last longer" Style="{StaticResource SectionTitleStyle}" />
+                <TextBlock TextWrapping="Wrap"><Run Text="Keep it cool." FontWeight="SemiBold" /><Run Text=" Heat ages a battery the most. Don't charge on a bed or cushion, or leave the laptop in a hot car." /></TextBlock>
+                <TextBlock TextWrapping="Wrap"><Run Text="Always plugged in?" FontWeight="SemiBold" /><Run Text=" Look for a charging limit in your laptop maker's app. Stopping at about 80% is easier on the battery." /></TextBlock>
+                <TextBlock TextWrapping="Wrap"><Run Text="No need to run it empty." FontWeight="SemiBold" /><Run Text=" Charging a little at a time is fine." /></TextBlock>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

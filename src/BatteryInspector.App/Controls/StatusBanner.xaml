@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Says what is going on. The whole panel takes on the colour of how much it matters. -->
+<UserControl
+    x:Class="BatteryInspector.Controls.StatusBanner"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:BatteryInspector.Controls"
+    HorizontalContentAlignment="Stretch"
+    IsTabStop="False">
+    <Border x:Name="Shape" Padding="20,16" CornerRadius="8" BorderThickness="1" Background="{ThemeResource InfoBannerBrush}" BorderBrush="{ThemeResource InfoBannerStrokeBrush}">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="Severities">
+                <VisualState x:Name="Info" />
+                <VisualState x:Name="Good">
+                    <VisualState.Setters>
+                        <Setter Target="Shape.Background" Value="{ThemeResource GoodBannerBrush}" />
+                        <Setter Target="Shape.BorderBrush" Value="{ThemeResource GoodBannerStrokeBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Warning">
+                    <VisualState.Setters>
+                        <Setter Target="Shape.Background" Value="{ThemeResource WarningBannerBrush}" />
+                        <Setter Target="Shape.BorderBrush" Value="{ThemeResource WarningBannerStrokeBrush}" />
+                        <Setter Target="LevelText.Foreground" Value="{ThemeResource WarningBrush}" />
+                        <Setter Target="LevelText.Visibility" Value="Visible" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Problem">
+                    <VisualState.Setters>
+                        <Setter Target="Shape.Background" Value="{ThemeResource ProblemBannerBrush}" />
+                        <Setter Target="Shape.BorderBrush" Value="{ThemeResource ProblemBannerStrokeBrush}" />
+                        <Setter Target="Shape.BorderThickness" Value="2" />
+                        <Setter Target="LevelText.Foreground" Value="{ThemeResource ProblemBrush}" />
+                        <Setter Target="LevelText.Visibility" Value="Visible" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <Grid ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <c:SeverityIcon x:Name="Sign" Width="36" Height="36" VerticalAlignment="Top" />
+            <StackPanel Grid.Column="1" Spacing="2">
+                <TextBlock x:Name="TitleText" Style="{StaticResource PageTitleStyle}" AutomationProperties.LiveSetting="Polite" />
+                <TextBlock x:Name="DetailText" Style="{StaticResource PageDetailStyle}" />
+                <TextBlock x:Name="TipText" Style="{StaticResource PageDetailStyle}" Foreground="{ThemeResource TextFillColorPrimaryBrush}" FontWeight="SemiBold" Margin="0,6,0,0" />
+            </StackPanel>
+            <TextBlock x:Name="LevelText" Grid.Column="2" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Top" Visibility="Collapsed" AutomationProperties.AccessibilityView="Raw" />
+        </Grid>
+    </Border>
+</UserControl>

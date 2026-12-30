@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- How full the battery was over time. The shading shows when it was plugged in or asleep. -->
+<UserControl
+    x:Class="BatteryInspector.Controls.LevelChart"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    IsTabStop="False"
+    SizeChanged="OnSizeChanged">
+    <UserControl.Resources>
+        <Style x:Key="LabelStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionSecondaryStyle}" />
+    </UserControl.Resources>
+    <Grid ColumnSpacing="10" RowSpacing="4">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="20" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="18" />
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="Readout" Grid.ColumnSpan="2" Style="{StaticResource CaptionSecondaryStyle}" HorizontalAlignment="Right" />
+        <Grid Grid.Row="1" Margin="0,-8">
+            <TextBlock Text="100%" Style="{StaticResource CaptionSecondaryStyle}" HorizontalAlignment="Right" VerticalAlignment="Top" />
+            <TextBlock Text="50%" Style="{StaticResource CaptionSecondaryStyle}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+            <TextBlock Text="0%" Style="{StaticResource CaptionSecondaryStyle}" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+        </Grid>
+        <Grid x:Name="Plot" Grid.Row="1" Grid.Column="1" Background="Transparent" PointerMoved="Plot_PointerMoved" PointerExited="Plot_PointerExited">
+            <Path x:Name="PluggedInBands" Fill="{ThemeResource GoodSoftBrush}" />
+            <Path x:Name="AsleepBands" Fill="{ThemeResource AsleepSoftBrush}" />
+            <Path x:Name="DayLines" Stroke="{ThemeResource DividerStrokeColorDefaultBrush}" StrokeThickness="1" />
+            <Rectangle Height="1" VerticalAlignment="Top" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+            <Rectangle Height="1" VerticalAlignment="Center" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+            <Rectangle Height="1" VerticalAlignment="Bottom" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+            <Path x:Name="Curve" Stroke="{ThemeResource TextFillColorPrimaryBrush}" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+            <Canvas IsHitTestVisible="False">
+                <Rectangle x:Name="Cursor" Width="1" Fill="{ThemeResource TextFillColorSecondaryBrush}" Visibility="Collapsed" />
+                <Ellipse x:Name="CursorDot" Width="8" Height="8" Fill="{ThemeResource TextFillColorPrimaryBrush}" Visibility="Collapsed" />
+            </Canvas>
+        </Grid>
+        <Canvas x:Name="TimeLabels" Grid.Row="2" Grid.Column="1" />
+    </Grid>
+</UserControl>

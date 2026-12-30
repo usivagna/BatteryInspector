@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="BatteryInspector.Views.HistoryView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:BatteryInspector.Controls"
+    xmlns:insight="using:BatteryInspector.Core.Insight"
+    xmlns:views="using:BatteryInspector.Views">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="RowTemplate" x:DataType="insight:HistoryRow">
+            <Grid ColumnSpacing="16" Padding="20,12" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,0,0,1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <FontIcon Glyph="{x:Bind views:HistoryView.Glyph(Kind)}" FontSize="18" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.AccessibilityView="Raw" />
+                <StackPanel Grid.Column="1">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" />
+                        <c:Chip Severity="{x:Bind Severity}" Text="{x:Bind views:HistoryView.NameOf(Severity)}" />
+                    </StackPanel>
+                    <TextBlock Text="{x:Bind Detail}" Style="{StaticResource SecondaryTextStyle}" />
+                    <TextBlock Text="{x:Bind Time}" Style="{StaticResource CaptionSecondaryStyle}" Margin="0,2,0,0" />
+                </StackPanel>
+                <TextBlock Grid.Column="2" Text="{x:Bind Change}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" />
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="DayTemplate" x:DataType="insight:HistoryDay">
+            <StackPanel Spacing="8" Padding="0,8,0,8">
+                <TextBlock Text="{x:Bind Title}" Style="{StaticResource SectionTitleStyle}" />
+                <Border Style="{StaticResource PanelStyle}">
+                    <!-- The last line falls outside the panel, where nobody sees it. -->
+                    <ItemsControl ItemsSource="{x:Bind views:HistoryView.ToList(Rows)}" ItemTemplate="{StaticResource RowTemplate}" IsTabStop="False" Margin="0,0,0,-1" />
+                </Border>
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <StackPanel Spacing="16">
+        <StackPanel Spacing="4">
+            <TextBlock x:Name="TitleText" Text="What your battery has been doing" Style="{StaticResource PageTitleStyle}" />
+            <TextBlock x:Name="DetailText" Text="Looking up what Windows remembers…" Style="{StaticResource PageDetailStyle}" />
+        </StackPanel>
+
+        <Border x:Name="ChartPanel" Style="{StaticResource PanelStyle}" Padding="20,12,20,14" Visibility="Collapsed">
+            <StackPanel Spacing="4">
+                <Grid>
+                    <TextBlock Text="How full it was" Style="{StaticResource SectionTitleStyle}" VerticalAlignment="Center" />
+                    <SelectorBar x:Name="Range" HorizontalAlignment="Right" SelectionChanged="Range_SelectionChanged" AutomationProperties.Name="Time to show">
+                        <SelectorBarItem x:Name="Day" Text="24 hours" />
+                        <SelectorBarItem x:Name="Week" Text="7 days" IsSelected="True" />
+                    </SelectorBar>
+                </Grid>
+                <c:LevelChart x:Name="Chart" Height="210" />
+                <StackPanel Orientation="Horizontal" Spacing="20" Margin="0,6,0,0" AutomationProperties.AccessibilityView="Raw">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Border Width="14" Height="14" CornerRadius="3" Background="{ThemeResource GoodSoftBrush}" BorderBrush="{ThemeResource GoodBrush}" BorderThickness="1" />
+                        <TextBlock Text="Plugged in" Style="{StaticResource CaptionTextBlockStyle}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Border Width="14" Height="14" CornerRadius="3" Background="{ThemeResource AsleepSoftBrush}" BorderBrush="{ThemeResource AsleepBrush}" BorderThickness="1" />
+                        <TextBlock Text="Asleep or off" Style="{StaticResource CaptionTextBlockStyle}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Border Width="14" Height="14" CornerRadius="3" BorderBrush="{ThemeResource RailBrush}" BorderThickness="1" />
+                        <TextBlock Text="On battery" Style="{StaticResource CaptionTextBlockStyle}" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <ItemsRepeater x:Name="Days" ItemTemplate="{StaticResource DayTemplate}" />
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,1046 @@
+{
+ "pcName": "Fabrikam Notebook 15",
+ "made": "2026-12-16T15:20:00",
+ "moments": [
+  {
+   "name": "Round charger",
+   "reading": {
+    "pluggedIn": true,
+    "windowsLevel": 41,
+    "batteries": [
+     {
+      "name": "FB-4800",
+      "maker": "Fabrikam",
+      "chemistry": "LION",
+      "made": "2020-03-02",
+      "designCapacity": 48000,
+      "fullCapacity": 25920,
+      "remaining": 10627,
+      "level": 41,
+      "rate": 20300,
+      "millivolts": 11240,
+      "chargeCycles": 812,
+      "charging": true,
+      "discharging": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "On battery",
+   "reading": {
+    "pluggedIn": false,
+    "windowsLevel": 78,
+    "batteries": [
+     {
+      "name": "FB-4800",
+      "maker": "Fabrikam",
+      "chemistry": "LION",
+      "made": "2020-03-02",
+      "designCapacity": 48000,
+      "fullCapacity": 25920,
+      "remaining": 20218,
+      "level": 78,
+      "rate": -14100,
+      "millivolts": 11240,
+      "chargeCycles": 812,
+      "charging": false,
+      "discharging": true
+     }
+    ]
+   }
+  }
+ ],
+ "history": {
+  "fullChargeLasts": "01:50:00",
+  "newChargeLasted": "03:25:00",
+  "capacity": [
+   {
+    "date": "2024-12-18",
+    "fullCapacity": 47850,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2024-12-25",
+    "fullCapacity": 47350,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-01-01",
+    "fullCapacity": 47170,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-01-08",
+    "fullCapacity": 46720,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-01-15",
+    "fullCapacity": 46370,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-01-22",
+    "fullCapacity": 46270,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-01-29",
+    "fullCapacity": 46280,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-02-05",
+    "fullCapacity": 45940,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-02-12",
+    "fullCapacity": 45650,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-02-19",
+    "fullCapacity": 45090,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-02-26",
+    "fullCapacity": 45000,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-03-05",
+    "fullCapacity": 44610,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-03-12",
+    "fullCapacity": 44300,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-03-19",
+    "fullCapacity": 44020,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-03-26",
+    "fullCapacity": 43830,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-04-02",
+    "fullCapacity": 43970,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-04-09",
+    "fullCapacity": 43670,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-04-16",
+    "fullCapacity": 43420,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-04-23",
+    "fullCapacity": 43180,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-04-30",
+    "fullCapacity": 42640,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-05-07",
+    "fullCapacity": 42470,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-05-14",
+    "fullCapacity": 42400,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-05-21",
+    "fullCapacity": 42220,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-05-28",
+    "fullCapacity": 42050,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-06-04",
+    "fullCapacity": 41840,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-06-11",
+    "fullCapacity": 41220,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-06-18",
+    "fullCapacity": 41260,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-06-25",
+    "fullCapacity": 41070,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-07-02",
+    "fullCapacity": 40770,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-07-09",
+    "fullCapacity": 40390,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-07-16",
+    "fullCapacity": 40310,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-07-23",
+    "fullCapacity": 39910,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-07-30",
+    "fullCapacity": 40100,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-08-06",
+    "fullCapacity": 39850,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-08-13",
+    "fullCapacity": 39490,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-08-20",
+    "fullCapacity": 39160,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-08-27",
+    "fullCapacity": 39230,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-09-03",
+    "fullCapacity": 38860,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-09-10",
+    "fullCapacity": 38790,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-09-17",
+    "fullCapacity": 38570,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-09-24",
+    "fullCapacity": 38200,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-10-01",
+    "fullCapacity": 37950,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-10-08",
+    "fullCapacity": 37830,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-10-15",
+    "fullCapacity": 37550,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-10-22",
+    "fullCapacity": 37220,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-10-29",
+    "fullCapacity": 37080,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-11-05",
+    "fullCapacity": 37100,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-11-12",
+    "fullCapacity": 36560,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-11-19",
+    "fullCapacity": 36360,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-11-26",
+    "fullCapacity": 36410,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-12-03",
+    "fullCapacity": 36060,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-12-10",
+    "fullCapacity": 35970,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-12-17",
+    "fullCapacity": 35740,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-12-24",
+    "fullCapacity": 35480,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2025-12-31",
+    "fullCapacity": 35560,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-01-07",
+    "fullCapacity": 35020,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-01-14",
+    "fullCapacity": 34920,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-01-21",
+    "fullCapacity": 34630,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-01-28",
+    "fullCapacity": 34610,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-02-04",
+    "fullCapacity": 34270,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-02-11",
+    "fullCapacity": 34110,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-02-18",
+    "fullCapacity": 34070,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-02-25",
+    "fullCapacity": 33700,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-03-04",
+    "fullCapacity": 33600,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-03-11",
+    "fullCapacity": 33550,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-03-18",
+    "fullCapacity": 33030,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-03-25",
+    "fullCapacity": 32820,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-04-01",
+    "fullCapacity": 32700,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-04-08",
+    "fullCapacity": 32720,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-04-15",
+    "fullCapacity": 32470,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-04-22",
+    "fullCapacity": 32130,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-04-29",
+    "fullCapacity": 31970,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-05-06",
+    "fullCapacity": 31720,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-05-13",
+    "fullCapacity": 31640,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-05-20",
+    "fullCapacity": 31290,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-05-27",
+    "fullCapacity": 31350,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-06-03",
+    "fullCapacity": 31240,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-06-10",
+    "fullCapacity": 31070,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-06-17",
+    "fullCapacity": 30800,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-06-24",
+    "fullCapacity": 30690,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-07-01",
+    "fullCapacity": 30160,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-07-08",
+    "fullCapacity": 30070,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-07-15",
+    "fullCapacity": 30130,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-07-22",
+    "fullCapacity": 29870,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-07-29",
+    "fullCapacity": 29550,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-08-05",
+    "fullCapacity": 29560,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-08-12",
+    "fullCapacity": 29260,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-08-19",
+    "fullCapacity": 29140,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-08-26",
+    "fullCapacity": 28770,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-09-02",
+    "fullCapacity": 28550,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-09-09",
+    "fullCapacity": 28450,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-09-16",
+    "fullCapacity": 28170,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-09-23",
+    "fullCapacity": 28070,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-09-30",
+    "fullCapacity": 28080,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-10-07",
+    "fullCapacity": 27680,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-10-14",
+    "fullCapacity": 27390,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-10-21",
+    "fullCapacity": 27220,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-10-28",
+    "fullCapacity": 27080,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-11-04",
+    "fullCapacity": 27100,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-11-11",
+    "fullCapacity": 26780,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-11-18",
+    "fullCapacity": 26580,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-11-25",
+    "fullCapacity": 26330,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-12-02",
+    "fullCapacity": 26430,
+    "designCapacity": 48000
+   },
+   {
+    "date": "2026-12-09",
+    "fullCapacity": 26080,
+    "designCapacity": 48000
+   }
+  ],
+  "events": [
+   {
+    "time": "2026-12-12T08:49:40",
+    "kind": "started",
+    "code": 0
+   },
+   {
+    "time": "2026-12-13T08:49:40",
+    "kind": "started",
+    "code": 0
+   },
+   {
+    "time": "2026-12-13T19:00:00",
+    "kind": "standbyStarted",
+    "code": 12
+   },
+   {
+    "time": "2026-12-14T08:50:00",
+    "kind": "standbyEnded",
+    "code": 1
+   },
+   {
+    "time": "2026-12-15T08:49:40",
+    "kind": "started",
+    "code": 0
+   },
+   {
+    "time": "2026-12-16T08:49:40",
+    "kind": "started",
+    "code": 0
+   }
+  ],
+  "usage": [
+   {
+    "start": "2026-12-11T09:00:00",
+    "end": "2026-12-11T10:10:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 25920,
+    "endCapacity": 12500,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-11T10:10:00",
+    "end": "2026-12-11T10:51:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 12500,
+    "endCapacity": 24130,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-11T10:51:00",
+    "end": "2026-12-11T11:46:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 24130,
+    "endCapacity": 10570,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-11T11:46:00",
+    "end": "2026-12-11T12:27:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 10570,
+    "endCapacity": 23340,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-11T12:27:00",
+    "end": "2026-12-11T13:15:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 23340,
+    "endCapacity": 13580,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-11T13:15:00",
+    "end": "2026-12-11T18:30:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 13580,
+    "endCapacity": 25920,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-11T18:30:00",
+    "end": "2026-12-11T19:00:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 25920,
+    "endCapacity": 19820,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-11T19:00:00",
+    "end": "2026-12-12T08:50:00",
+    "kind": "suspended",
+    "pluggedIn": false,
+    "startCapacity": 19820,
+    "endCapacity": 19820,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-12T08:50:00",
+    "end": "2026-12-12T10:10:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 19820,
+    "endCapacity": 4490,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-12T10:10:00",
+    "end": "2026-12-12T11:14:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 4490,
+    "endCapacity": 24150,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-12T11:14:00",
+    "end": "2026-12-12T12:09:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 24150,
+    "endCapacity": 10580,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-12T12:09:00",
+    "end": "2026-12-12T12:50:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 10580,
+    "endCapacity": 23340,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-12T12:50:00",
+    "end": "2026-12-12T13:38:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 23340,
+    "endCapacity": 13580,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-12T13:38:00",
+    "end": "2026-12-12T18:30:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 13580,
+    "endCapacity": 25920,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-12T18:30:00",
+    "end": "2026-12-12T19:00:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 25920,
+    "endCapacity": 19820,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-12T19:00:00",
+    "end": "2026-12-13T08:50:00",
+    "kind": "suspended",
+    "pluggedIn": false,
+    "startCapacity": 19820,
+    "endCapacity": 19820,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-13T08:50:00",
+    "end": "2026-12-13T10:10:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 19820,
+    "endCapacity": 4490,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-13T10:10:00",
+    "end": "2026-12-13T11:14:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 4490,
+    "endCapacity": 24150,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-13T11:14:00",
+    "end": "2026-12-13T12:09:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 24150,
+    "endCapacity": 10580,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-13T12:09:00",
+    "end": "2026-12-13T12:50:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 10580,
+    "endCapacity": 23340,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-13T12:50:00",
+    "end": "2026-12-13T13:38:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 23340,
+    "endCapacity": 13580,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-13T13:38:00",
+    "end": "2026-12-13T18:30:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 13580,
+    "endCapacity": 25920,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-13T18:30:00",
+    "end": "2026-12-13T19:00:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 25920,
+    "endCapacity": 19820,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-13T19:00:00",
+    "end": "2026-12-14T08:50:00",
+    "kind": "asleep",
+    "pluggedIn": false,
+    "startCapacity": 19820,
+    "endCapacity": 8700,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-14T08:50:00",
+    "end": "2026-12-14T10:10:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 8700,
+    "endCapacity": 0,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-14T10:10:00",
+    "end": "2026-12-14T11:27:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 0,
+    "endCapacity": 24170,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-14T11:27:00",
+    "end": "2026-12-14T12:22:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 24170,
+    "endCapacity": 10600,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-14T12:22:00",
+    "end": "2026-12-14T13:03:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 10600,
+    "endCapacity": 23350,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-14T13:03:00",
+    "end": "2026-12-14T13:51:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 23350,
+    "endCapacity": 13590,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-14T13:51:00",
+    "end": "2026-12-14T18:30:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 13590,
+    "endCapacity": 25920,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-14T18:30:00",
+    "end": "2026-12-14T19:00:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 25920,
+    "endCapacity": 19820,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-14T19:00:00",
+    "end": "2026-12-15T08:50:00",
+    "kind": "suspended",
+    "pluggedIn": false,
+    "startCapacity": 19820,
+    "endCapacity": 19820,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-15T08:50:00",
+    "end": "2026-12-15T10:10:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 19820,
+    "endCapacity": 4490,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-15T10:10:00",
+    "end": "2026-12-15T11:14:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 4490,
+    "endCapacity": 24150,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-15T11:14:00",
+    "end": "2026-12-15T12:09:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 24150,
+    "endCapacity": 10580,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-15T12:09:00",
+    "end": "2026-12-15T12:50:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 10580,
+    "endCapacity": 23340,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-15T12:50:00",
+    "end": "2026-12-15T13:38:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 23340,
+    "endCapacity": 13580,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-15T13:38:00",
+    "end": "2026-12-15T18:30:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 13580,
+    "endCapacity": 25920,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-15T18:30:00",
+    "end": "2026-12-15T19:00:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 25920,
+    "endCapacity": 19820,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-15T19:00:00",
+    "end": "2026-12-16T08:50:00",
+    "kind": "suspended",
+    "pluggedIn": false,
+    "startCapacity": 19820,
+    "endCapacity": 19820,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-16T08:50:00",
+    "end": "2026-12-16T09:30:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 19820,
+    "endCapacity": 10550,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-16T09:30:00",
+    "end": "2026-12-16T10:15:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 10550,
+    "endCapacity": 23930,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-16T10:15:00",
+    "end": "2026-12-16T11:17:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 23930,
+    "endCapacity": 10600,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-16T11:17:00",
+    "end": "2026-12-16T11:39:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 10600,
+    "endCapacity": 18300,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-16T11:39:00",
+    "end": "2026-12-16T12:09:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 18300,
+    "endCapacity": 11800,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-16T12:09:00",
+    "end": "2026-12-16T12:54:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 11800,
+    "endCapacity": 24370,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-16T12:54:00",
+    "end": "2026-12-16T15:00:00",
+    "kind": "inUse",
+    "pluggedIn": false,
+    "startCapacity": 24370,
+    "endCapacity": 5470,
+    "fullCapacity": 25920
+   },
+   {
+    "start": "2026-12-16T15:00:00",
+    "end": "2026-12-16T15:20:00",
+    "kind": "inUse",
+    "pluggedIn": true,
+    "startCapacity": 5470,
+    "endCapacity": 12470,
+    "fullCapacity": 25920
+   }
+  ]
+ }
+}
