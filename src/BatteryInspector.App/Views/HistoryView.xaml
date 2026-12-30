@@ -11,7 +11,7 @@
         <DataTemplate x:Key="RowTemplate" x:DataType="insight:HistoryRow">
             <Grid ColumnSpacing="16" Padding="20,12" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,0,0,1">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="Auto" MinWidth="20" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>

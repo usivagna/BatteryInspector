@@ -17,7 +17,7 @@ public sealed partial class PowerMapView : UserControl
     {
         Plug.Show(map.Plug);
         ChargerTitle.Text = map.ChargerTitle;
-        ChargerDetail.Text = map.ChargerDetail;
+        ChargerDetail.Text = Words.KeepTogether(map.ChargerDetail);
         LaptopTitle.Text = map.LaptopTitle;
         LaptopDetail.Text = map.LaptopDetail;
         BatteryDetail.Text = $"{Words.Percent(map.Level)} full";
